@@ -284,7 +284,8 @@ footer p{margin:0 0 14px;max-width:36em}
   const yt = document.getElementById('yt'), yts = document.getElementById('yts'), ytx = document.getElementById('ytx'), hint = document.getElementById('ythint');
   let player = null, ready = false, wantSound = false, sound = false, tOn = 0, ytClosed = false;
   try { ytClosed = localStorage.getItem('miqaty-yt-closed') === '1'; } catch (e) {}
-  const stopListening = () => { document.removeEventListener('pointerdown', first, true); document.removeEventListener('keydown', first, true); };
+  let firstTouch = () => {};
+  const stopListening = () => { document.removeEventListener('pointerdown', first, true); document.removeEventListener('keydown', first, true); document.removeEventListener('click', firstTouch, true); };
   const turnOn = () => {
     if (sound) return;
     wantSound = true;
@@ -304,22 +305,34 @@ footer p{margin:0 0 14px;max-width:36em}
   if (!ytClosed) {
     yt.hidden = false; pad();
     if ('ResizeObserver' in window) { const ro = new ResizeObserver(pad); ro.observe(yt); }
-    window.onYouTubeIframeAPIReady = () => {
-      player = new YT.Player('ytp', {
-        videoId: 'WRbo3J8ABRE',
-        playerVars: { autoplay: 1, mute: 1, playsinline: 1, rel: 0 },
-        events: {
-          onReady: e => { ready = true; e.target.mute(); e.target.playVideo(); if (wantSound) turnOn(); },
-          onStateChange: e => {
-            if (e.data === YT.PlayerState.PAUSED && sound && Date.now() - tOn < 2500) blocked();
-            if (e.data === YT.PlayerState.PLAYING && sound && (player.isMuted() || player.getVolume() < 100) && Date.now() - tOn < 4000) { player.unMute(); player.setVolume(100); }
-            if (e.data === YT.PlayerState.PLAYING && !player.isMuted()) { sound = true; yts.hidden = true; hint.hidden = true; stopListening(); }
-          }
+    let rebuilt = false, fallbackT = 0;
+    const make = muted => new YT.Player('ytp', {
+      videoId: 'WRbo3J8ABRE',
+      playerVars: { autoplay: 1, mute: muted ? 1 : 0, playsinline: 1, rel: 0 },
+      events: {
+        onReady: e => {
+          ready = true;
+          if (muted) { e.target.mute(); e.target.playVideo(); if (wantSound && !touch) turnOn(); }
+          else { e.target.unMute(); e.target.setVolume(100); e.target.playVideo(); fallbackT = setTimeout(() => { if (player.getPlayerState() !== YT.PlayerState.PLAYING || player.isMuted()) blocked(); }, 3000); }
+        },
+        onStateChange: e => {
+          if (e.data === YT.PlayerState.PAUSED && sound && Date.now() - tOn < 2500) { clearTimeout(fallbackT); blocked(); }
+          if (e.data === YT.PlayerState.PLAYING && sound && (player.isMuted() || player.getVolume() < 100) && Date.now() - tOn < 4000) { player.unMute(); player.setVolume(100); }
+          if (e.data === YT.PlayerState.PLAYING && !player.isMuted()) { sound = true; yts.hidden = true; hint.hidden = true; stopListening(); }
         }
-      });
+      }
+    });
+    window.onYouTubeIframeAPIReady = () => { player = make(true); };
+    const rebuild = () => {
+      if (rebuilt || !ready) return;
+      rebuilt = true; sound = true; tOn = Date.now(); ready = false; stopListening();
+      try { player.destroy(); } catch (e) {}
+      const d = document.createElement('div'); d.id = 'ytp'; yt.querySelector('.ytbox').appendChild(d);
+      player = make(false);
     };
+    firstTouch = e => { if (e.target.closest && e.target.closest('#yt')) return; rebuild(); };
     const tag = document.createElement('script'); tag.src = 'https://www.youtube.com/iframe_api'; document.body.appendChild(tag);
-    if (touch) { yts.hidden = true; hint.hidden = false; }
+    if (touch) { yts.hidden = true; hint.hidden = false; document.addEventListener('click', firstTouch, true); }
     else { document.addEventListener('pointerdown', first, true); document.addEventListener('keydown', first, true); yts.addEventListener('click', turnOn); }
     ytx.addEventListener('click', () => {
       try { player && player.stopVideo(); } catch (e) {}

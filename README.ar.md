@@ -4,6 +4,8 @@
 
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="img/h/ar_tag_dark.png"><img src="img/h/ar_tag_light.png" alt="مواقيت الصلاة والأذان لتلفاز أندرويد. مجاني، بلا إعلانات، بلا حساب" height="80"></picture></p>
 
+<p align="center" dir="rtl"><strong>حمّل تطبيق ميقاتي للتلفاز من هنا:</strong></p>
+
 <p align="center">
   <a href="https://github.com/ynselmahdi-cyber/Miqaty-TV-APK/releases/latest"><img src="img/btn_github.svg" alt="التحميل من GitHub" height="48"></a>&nbsp;
   <a href="https://apkpure.com/p/com.ynselmahdi.miqaty.tv"><img src="img/btn_apkpure.svg" alt="التحميل من APKPure" height="48"></a>&nbsp;
@@ -29,6 +31,8 @@
 - 🔒 **خاص**: بلا حساب ولا إعلانات ولا تتبّع
 
 <p align="right"><picture><source media="(prefers-color-scheme: dark)" srcset="img/h/ar_install_dark.png"><img src="img/h/ar_install_light.png" alt="التثبيت في 3 خطوات" height="46"></picture></p>
+
+<p align="center" dir="rtl"><strong>حمّل تطبيق ميقاتي للتلفاز من هنا:</strong></p>
 
 1. ثبّت **[Downloader](https://aftvnews.com/downloader)** على التلفاز من Google Play.
 2. افتحه، واكتب **`2676598`**، ثم اضغط **Go**.
@@ -56,6 +60,8 @@
 </details>
 
 <p align="right"><picture><source media="(prefers-color-scheme: dark)" srcset="img/h/ar_support_dark.png"><img src="img/h/ar_support_light.png" alt="الدعم والتواصل" height="46"></picture></p>
+
+<p align="center" dir="rtl"><strong>حمّل تطبيق ميقاتي للتلفاز من هنا:</strong></p>
 
 [Ko-fi](https://ko-fi.com/ynselmahdi) · [PayPal](https://paypal.me/YNSELMAHDI2) · ynselmahdi2@gmail.com
 

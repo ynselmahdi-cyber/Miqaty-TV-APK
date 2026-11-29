@@ -2,6 +2,8 @@
 
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="img/h/en_tag_dark.png"><img src="img/h/en_tag_light.png" alt="Prayer times and Adhan for Android TV. Free, no ads, no account" height="78"></picture></p>
 
+<p align="center"><strong>Download Miqaty TV (v1.0):</strong></p>
+
 <p align="center">
   <a href="https://github.com/ynselmahdi-cyber/Miqaty-TV-APK/releases/latest"><img src="img/btn_github.svg" alt="Download from GitHub" height="48"></a>&nbsp;
   <a href="https://apkpure.com/p/com.ynselmahdi.miqaty.tv"><img src="img/btn_apkpure.svg" alt="Download from APKPure" height="48"></a>&nbsp;
@@ -27,6 +29,8 @@
 - 🔒 **Private**: no account, no ads, no tracking
 
 <p align="left"><picture><source media="(prefers-color-scheme: dark)" srcset="img/h/en_install_dark.png"><img src="img/h/en_install_light.png" alt="Install in 3 steps" height="40"></picture></p>
+
+<p align="center"><strong>Download Miqaty TV (v1.0):</strong></p>
 
 1. Install **[Downloader](https://aftvnews.com/downloader)** on your TV from Google Play.
 2. Open it, type **`2676598`**, and press **Go**.
@@ -54,5 +58,7 @@ No account, no ads, no analytics, no crash reports. Settings stay on your TV. In
 </details>
 
 <p align="left"><picture><source media="(prefers-color-scheme: dark)" srcset="img/h/en_support_dark.png"><img src="img/h/en_support_light.png" alt="Support and contact" height="40"></picture></p>
+
+<p align="center"><strong>Download Miqaty TV (v1.0):</strong></p>
 
 [Ko-fi](https://ko-fi.com/ynselmahdi) · [PayPal](https://paypal.me/YNSELMAHDI2) · ynselmahdi2@gmail.com

@@ -2,9 +2,9 @@
 
 <p align="center"><img src="img/banner.gif" width="100%" alt="Miqaty ميقاتي"></p>
 
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="img/h/ar_tag_dark.png"><img src="img/h/ar_tag_light.png" alt="مواقيت الصلاة والأذان لتلفاز أندرويد. مجاني، بلا إعلانات، بلا حساب" height="80"></picture></p>
+<p align="center"><img src="img/h/ar_tag_dark.png#gh-dark-mode-only" alt="مواقيت الصلاة والأذان لتلفاز أندرويد. مجاني، بلا إعلانات، بلا حساب" height="130"><img src="img/h/ar_tag_light.png#gh-light-mode-only" alt="مواقيت الصلاة والأذان لتلفاز أندرويد. مجاني، بلا إعلانات، بلا حساب" height="130"></p>
 
-<p align="center" dir="rtl"><strong>حمّل تطبيق ميقاتي للتلفاز من هنا:</strong></p>
+<p align="center"><img src="img/h/ar_dl_dark.png#gh-dark-mode-only" alt="حمّل ميقاتي للتلفاز من هنا" height="56"><img src="img/h/ar_dl_light.png#gh-light-mode-only" alt="حمّل ميقاتي للتلفاز من هنا" height="56"></p>
 
 <p align="center">
   <a href="https://github.com/ynselmahdi-cyber/Miqaty-TV-APK/releases/latest"><img src="img/btn_github.svg" alt="التحميل من GitHub" height="48"></a>&nbsp;
@@ -21,7 +21,7 @@
   <img src="img/mosques_maps.jpg" width="49%" alt="المساجد القريبة">
 </p>
 
-<p align="right"><picture><source media="(prefers-color-scheme: dark)" srcset="img/h/ar_what_dark.png"><img src="img/h/ar_what_light.png" alt="ماذا يقدّم" height="46"></picture></p>
+<p align="right"><img src="img/h/ar_what_dark.png#gh-dark-mode-only" alt="ماذا يقدّم" height="64"><img src="img/h/ar_what_light.png#gh-light-mode-only" alt="ماذا يقدّم" height="64"></p>
 
 - 🕌 **أوقات صلاة دقيقة** بـ 12 طريقة حساب، تُحسب على التلفاز
 - 🔊 **أذان بملء الشاشة** فوق أي تطبيق، مع التذكير بالإقامة
@@ -30,9 +30,8 @@
 - 📺 **مصمم لجهاز التحكم**، بالعربية والإنجليزية
 - 🔒 **خاص**: بلا حساب ولا إعلانات ولا تتبّع
 
-<p align="right"><picture><source media="(prefers-color-scheme: dark)" srcset="img/h/ar_install_dark.png"><img src="img/h/ar_install_light.png" alt="التثبيت في 3 خطوات" height="46"></picture></p>
+<p align="right"><img src="img/h/ar_install_dark.png#gh-dark-mode-only" alt="التثبيت في 3 خطوات" height="64"><img src="img/h/ar_install_light.png#gh-light-mode-only" alt="التثبيت في 3 خطوات" height="64"></p>
 
-<p align="center" dir="rtl"><strong>حمّل تطبيق ميقاتي للتلفاز من هنا:</strong></p>
 
 1. ثبّت **[Downloader](https://aftvnews.com/downloader)** على التلفاز من Google Play.
 2. افتحه، واكتب **`2676598`**، ثم اضغط **Go**.
@@ -59,9 +58,8 @@
 
 </details>
 
-<p align="right"><picture><source media="(prefers-color-scheme: dark)" srcset="img/h/ar_support_dark.png"><img src="img/h/ar_support_light.png" alt="الدعم والتواصل" height="46"></picture></p>
+<p align="right"><img src="img/h/ar_support_dark.png#gh-dark-mode-only" alt="الدعم والتواصل" height="64"><img src="img/h/ar_support_light.png#gh-light-mode-only" alt="الدعم والتواصل" height="64"></p>
 
-<p align="center" dir="rtl"><strong>حمّل تطبيق ميقاتي للتلفاز من هنا:</strong></p>
 
 [Ko-fi](https://ko-fi.com/ynselmahdi) · [PayPal](https://paypal.me/YNSELMAHDI2) · ynselmahdi2@gmail.com
 

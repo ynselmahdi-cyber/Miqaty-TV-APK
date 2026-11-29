@@ -22,7 +22,7 @@ html[lang=ar] body{font-family:"Noto Naskh Arabic","Outfit",serif;font-size:17px
 .ar{display:none}html[lang=ar] .ar{display:revert}html[lang=ar] .en{display:none}
 a{color:var(--gold2)}
 .wrap{max-width:1200px;margin:0 auto;padding:0 max(5vw,16px)}
-.banner{display:block;width:100%;aspect-ratio:16/7;object-fit:cover;object-position:center 58%;border-bottom:1px solid var(--line)}
+.banner{display:block;width:100%;aspect-ratio:3/1;object-fit:cover;object-position:center 58%;border-bottom:1px solid var(--line)}
 @media(max-width:700px){.banner{aspect-ratio:16/9}}
 .brand img{width:34px;height:34px}
 header{position:sticky;top:0;z-index:5;background:rgba(10,22,54,.86);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
@@ -36,7 +36,7 @@ header{position:sticky;top:0;z-index:5;background:rgba(10,22,54,.86);backdrop-fi
 @media(prefers-reduced-motion:reduce){.hdl{transition:none}}
 .lang{min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--gold);background:none;color:var(--gold2);font:inherit;cursor:pointer}
 .lang:focus-visible,.btn:focus-visible,.gal button:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
-.hero{position:relative;padding:clamp(36px,6vw,80px) 0 clamp(40px,6vw,80px);background:radial-gradient(ellipse at 70% 40%,rgba(30,62,140,.55) 0%,transparent 62%)}
+.hero{position:relative;padding:clamp(24px,3.5vw,44px) 0 clamp(20px,3vw,36px);background:radial-gradient(ellipse at 70% 40%,rgba(30,62,140,.55) 0%,transparent 62%)}
 .hgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center;position:relative}
 h1{font-size:clamp(34px,5vw,54px);line-height:1.08;margin:0 0 18px;text-wrap:balance;font-weight:600}
 h1 span{color:var(--gold)}
@@ -53,10 +53,10 @@ h1 span{color:var(--gold)}
 .tv img{display:block;width:100%;height:100%;object-fit:cover}
 .tv .stand{width:28%;height:14px;margin:0 auto;background:linear-gradient(#141c36,#060a18);border-radius:0 0 10px 10px}
 section{position:relative}
-.band{padding:clamp(40px,6vw,80px) 0}
+.band{padding:clamp(24px,3.5vw,44px) 0}
 .alt{background:rgba(14,29,69,.72)}
 h2{font-size:clamp(28px,3.6vw,40px);line-height:1.1;margin:0 0 10px;text-wrap:balance;font-weight:600}
-.sub{color:var(--soft);margin:0 0 28px;max-width:44em}
+.sub{color:var(--soft);margin:0 0 20px;max-width:44em}
 .gal{position:relative}
 .strip{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:thin}
 .strip figure{flex:0 0 min(78%,640px);margin:0;scroll-snap-align:start}
@@ -90,7 +90,19 @@ h2{font-size:clamp(28px,3.6vw,40px);line-height:1.1;margin:0 0 10px;text-wrap:ba
 .ytx:focus-visible,.yts:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
 @media(max-width:600px){.yt{width:calc(100vw - 20px);bottom:10px;inset-inline-end:10px}}
 footer{border-top:1px solid var(--line);padding:28px 0;color:var(--soft);font-size:14px}
-footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+footer{background:rgba(5,10,28,.6)}
+.fgrid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:28px;padding-bottom:22px}
+footer h3{margin:0 0 6px;font-size:18px;color:var(--gold2);font-weight:600}
+footer p{margin:0 0 14px;max-width:36em}
+.qrs{display:flex;flex-wrap:wrap;gap:14px}
+.qr{display:flex;flex-direction:column;align-items:center;gap:4px;width:150px;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--card);text-decoration:none;color:var(--ink)}
+.qr:hover{border-color:var(--gold)}.qr:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+.qrc{display:grid;place-items:center;width:112px;height:112px;padding:6px;background:#fff;border-radius:8px}
+.qrc img,.qrc canvas{width:100px!important;height:100px!important}
+.qr b{font-size:16px}.qr small{font-size:13px;color:var(--soft);text-align:center}
+.mail{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:16px;color:var(--gold2);word-break:break-all}
+.fbot{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;border-top:1px solid var(--line);padding-top:18px}
+@media(max-width:700px){.fgrid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:900px){.hgrid{grid-template-columns:minmax(0,1fr)}.feat{grid-template-columns:repeat(2,minmax(0,1fr))}.priv{grid-template-columns:repeat(2,minmax(0,1fr))}.links a{display:none}}
 @media(max-width:600px){.feat,.steps{grid-template-columns:minmax(0,1fr)}.strip figure{flex-basis:88%}}
 @media(prefers-reduced-motion:no-preference){.tv .screen{animation:glow 6s ease-in-out infinite}@keyframes glow{50%{box-shadow:0 0 0 2px var(--gold),0 30px 80px rgba(0,0,0,.6),0 0 130px rgba(226,185,86,.3)}}}
@@ -105,7 +117,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 
 <header>
   <div class="wrap nav">
-    <a class="brand" href="#top"><img src="img/emblem.png" alt="" width="34" height="34">Miqaty <b>ميقاتي</b></a>
+    <a class="brand" href="./" title="Home"><img src="img/emblem.png" alt="" width="34" height="34">Miqaty <b>ميقاتي</b></a>
     <nav class="links">
       <a href="#screens"><span class="en">Screens</span><span class="ar">الشاشات</span></a>
       <a href="#features"><span class="en">Features</span><span class="ar">المزايا</span></a>
@@ -117,7 +129,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
   </div>
 </header>
 
-<video class="banner" id="top" src="img/intro.mp4" poster="img/intro_poster.jpg" autoplay muted loop playsinline preload="auto" aria-label="Miqaty ميقاتي — صلاتك.. ميقات روحك، وموعدك الأسمى مع الله"></video>
+<video class="banner" id="home" src="img/intro.mp4" poster="img/intro_poster.jpg" autoplay muted loop playsinline preload="auto" aria-label="Miqaty ميقاتي — صلاتك.. ميقات روحك، وموعدك الأسمى مع الله"></video>
 <section class="hero">
   <div class="wrap hgrid">
     <div>
@@ -214,12 +226,28 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
   </div>
 </section>
 
-<footer>
-  <div class="wrap">
+<footer id="support">
+  <div class="wrap fgrid">
+    <div>
+      <h3><span class="en">Support Miqaty</span><span class="ar">ادعم ميقاتي</span></h3>
+      <p><span class="en">Enjoying Miqaty? Scan a QR code with your phone to support ongoing development.</span><span class="ar">هل يعجبك ميقاتي؟ امسح الرمز بهاتفك لدعم التطوير المستمر.</span></p>
+      <div class="qrs">
+        <a class="qr" href="https://ko-fi.com/ynselmahdi"><span class="qrc" data-url="https://ko-fi.com/ynselmahdi"></span><b>Ko-fi</b><small>Card / Apple Pay / Google Pay</small></a>
+        <a class="qr" href="https://paypal.me/YNSELMAHDI2"><span class="qrc" data-url="https://paypal.me/YNSELMAHDI2"></span><b>PayPal</b><small>Direct · مباشر</small></a>
+      </div>
+    </div>
+    <div>
+      <h3><span class="en">Contact</span><span class="ar">تواصل</span></h3>
+      <p><span class="en">Questions, ideas or a problem with the app? Send an email.</span><span class="ar">سؤال أو فكرة أو مشكلة في التطبيق؟ راسلنا عبر البريد.</span></p>
+      <a class="mail" id="mail" href="#support" data-u="ynselmahdi2" data-d="gmail.com"><bdi dir="ltr">ynselmahdi2 [at] gmail.com</bdi></a>
+    </div>
+  </div>
+  <div class="wrap fbot">
     <span>Miqaty · ميقاتي</span>
     <span><span class="en">Made by</span><span class="ar">من تطوير</span> <a href="https://github.com/ynselmahdi-cyber"><bdi dir="ltr">@ynselmahdi</bdi></a></span>
   </div>
 </footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
 <div class="yt" id="yt" hidden>
   <div class="ytbar">
@@ -246,6 +274,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
   document.getElementById('next').addEventListener('click', () => move(1));
   strip.tabIndex = 0;
   strip.addEventListener('keydown', e => { if (e.key === 'ArrowRight') move(root.dir === 'rtl' ? -1 : 1); if (e.key === 'ArrowLeft') move(root.dir === 'rtl' ? 1 : -1); });
+  const m = document.getElementById('mail');
+  if (m) { const a = m.dataset.u + '@' + m.dataset.d; m.href = 'mailto:' + a; m.firstElementChild.textContent = a; }
+  if (window.QRCode) { for (const q of document.querySelectorAll('.qrc')) { try { new QRCode(q, { text: q.dataset.url, width: 200, height: 200, colorDark: '#0a1636', colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel.M }); } catch (e) {} } }
   const yt = document.getElementById('yt'), yts = document.getElementById('yts'), ytx = document.getElementById('ytx'), hint = document.getElementById('ythint');
   let player = null, ready = false, wantSound = false, sound = false, tOn = 0, ytClosed = false;
   try { ytClosed = localStorage.getItem('miqaty-yt-closed') === '1'; } catch (e) {}

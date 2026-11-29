@@ -1,6 +1,6 @@
 # Miqaty (ميقاتي) — Islamic Prayer Times & Adhan for Android TV
 
-> 🌐 [النسخة العربية](README.ar.md)
+> 🌐 [النسخة العربية](README.ar.md) · **[Website](https://ynselmahdi-cyber.github.io/Miqaty-TV-APK/)** · [APKPure](https://apkpure.com/p/com.ynselmahdi.miqaty.tv)
 
 **Miqaty** is a free, privacy-first Islamic companion application built specifically for **Android TV** and **Google TV** devices. It delivers accurate offline prayer times, automatic Adhan alerts, Quran streaming, Adhkar, Qibla direction, and local Mosque/Halal food discovery—all controllable via your TV remote (D-Pad) with **zero ads, zero tracking, and no account required**.
 

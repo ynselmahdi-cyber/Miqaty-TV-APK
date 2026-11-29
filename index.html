@@ -286,14 +286,19 @@ footer p{margin:0 0 14px;max-width:36em}
     wantSound = true;
     if (!ready) return;
     sound = true; tOn = Date.now(); yts.hidden = true; stopListening();
-    player.unMute(); player.setVolume(100); player.seekTo(0, true); player.playVideo();
+    const loud = () => { try { player.setVolume(100); player.unMute(); player.setVolume(100); } catch (e) {} };
+    loud(); player.seekTo(0, true); player.playVideo();
+    setTimeout(loud, 300); setTimeout(loud, 1000);
   };
   const blocked = () => {
     sound = false; player.mute(); player.playVideo(); yts.hidden = true; hint.hidden = false;
   };
   const first = e => { if (e.target.closest && e.target.closest('#yt')) return; turnOn(); };
+  const foot = document.querySelector('footer');
+  const pad = () => { foot.style.paddingBottom = document.body.contains(yt) && !yt.hidden ? (yt.offsetHeight + 32) + 'px' : ''; };
   if (!ytClosed) {
-    yt.hidden = false;
+    yt.hidden = false; pad();
+    if ('ResizeObserver' in window) { const ro = new ResizeObserver(pad); ro.observe(yt); }
     window.onYouTubeIframeAPIReady = () => {
       player = new YT.Player('ytp', {
         videoId: 'WRbo3J8ABRE',
@@ -302,6 +307,7 @@ footer p{margin:0 0 14px;max-width:36em}
           onReady: e => { ready = true; e.target.mute(); e.target.playVideo(); if (wantSound) turnOn(); },
           onStateChange: e => {
             if (e.data === YT.PlayerState.PAUSED && sound && Date.now() - tOn < 2500) blocked();
+            if (e.data === YT.PlayerState.PLAYING && sound && (player.isMuted() || player.getVolume() < 100) && Date.now() - tOn < 4000) { player.unMute(); player.setVolume(100); }
             if (e.data === YT.PlayerState.PLAYING && !player.isMuted()) { sound = true; yts.hidden = true; hint.hidden = true; stopListening(); }
           }
         }
@@ -312,7 +318,7 @@ footer p{margin:0 0 14px;max-width:36em}
     yts.addEventListener('click', turnOn);
     ytx.addEventListener('click', () => {
       try { player && player.stopVideo(); } catch (e) {}
-      yt.remove(); stopListening();
+      yt.remove(); stopListening(); pad();
       try { localStorage.setItem('miqaty-yt-closed', '1'); } catch (e) {}
     });
   }

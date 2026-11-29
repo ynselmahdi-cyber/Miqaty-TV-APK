@@ -8,7 +8,7 @@
 <meta name="description" content="Miqaty: prayer times, full-screen adhan, iqama reminders, Quran and adhkar for Android TV. No account, no ads.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fondamento&family=Outfit:wght@300;400;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: calm, devotional, precise, like the app on the living-room TV
    IDEA: the app's own zellige wall and gold emblem, then the TV in the sitting room
@@ -20,6 +20,9 @@
 html{scroll-behavior:smooth;scroll-padding-top:80px}
 body{margin:0;background:linear-gradient(rgba(8,18,48,.82),rgba(8,18,48,.9)),url(img/pattern_bg.jpg) center/cover fixed var(--bg);color:var(--ink);font:16px/1.6 "Outfit",system-ui,sans-serif;overflow-x:clip}
 html[lang=ar] body{font-family:"Noto Naskh Arabic","Outfit",serif;font-size:17px}
+@font-face{font-family:"arabswell";src:url(fonts/arabswell.ttf) format("truetype");font-display:swap}
+h1,h2{font-family:"Fondamento","Outfit",serif;font-weight:400!important;letter-spacing:.005em}
+html[lang=ar] h1,html[lang=ar] h2{font-family:"arabswell","Noto Naskh Arabic",serif;line-height:1.35}
 .ar{display:none}html[lang=ar] .ar{display:revert}html[lang=ar] .en{display:none}
 a{color:var(--gold2)}
 .wrap{max-width:1200px;margin:0 auto;padding:0 max(5vw,16px)}
@@ -45,13 +48,23 @@ header{position:sticky;top:0;z-index:5;background:rgba(10,22,54,.86);backdrop-fi
 h1{font-size:clamp(34px,5vw,54px);line-height:1.08;margin:0 0 18px;text-wrap:balance;font-weight:600}
 h1 span{color:var(--gold)}
 .lead{color:var(--soft);font-size:18px;max-width:34em;margin:0 0 26px}
-.cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.dl{margin-top:4px}.dlt{margin:0 0 10px;font-size:18px;font-weight:600;color:var(--ink)}
+.cta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.dc{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:76px;padding:8px 10px;border:1px solid var(--gold);border-radius:14px;background:var(--gold);color:#120d02;text-decoration:none;text-align:center}
+.dc strong{font-size:19px;line-height:1.2}.dc small{font-size:12.5px;color:#3d300c}.dc small b{color:#120d02;letter-spacing:.04em}
+.dc:hover{background:var(--gold2)}
+.dc:focus-visible,.howto:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+.howto{display:inline-flex;align-items:center;min-height:40px;margin-top:10px;padding:0 16px;border-radius:20px;background:var(--gold);color:#120d02;font-size:14px;font-weight:700;text-decoration:none}.howto:hover{background:var(--gold2)}
+@media(max-width:480px){.cta{grid-template-columns:minmax(0,1fr)}.dc{min-height:60px}}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:12px;background:var(--gold);color:#1a1405;font-weight:700;text-decoration:none}
 .btn:hover{background:var(--gold2)}
 .btn.ghost{background:none;color:var(--gold2);border:1px solid var(--gold)}.btn.ghost:hover{background:rgba(226,185,86,.12)}
 .code{display:inline-flex;flex-direction:column;padding:6px 16px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
-.code small{color:var(--soft);font-size:13px}.code strong{font-size:22px;letter-spacing:.06em;color:var(--gold2)}
+.code{text-decoration:none}.code:hover{border-color:var(--gold)}.code small{color:var(--soft);font-size:13px}.code .what{color:var(--gold2);font-size:12px}.code strong{font-size:22px;letter-spacing:.06em;color:var(--gold2)}
 .note{color:var(--soft);font-size:14px;margin-top:14px}
+.alt{margin-top:26px;padding:18px 20px;border:1px solid var(--line);border-radius:14px;background:var(--card);display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px}
+.alt p{margin:0;font-size:18px;font-weight:600;color:var(--ink)}
+.altb{display:flex;flex-wrap:wrap;gap:12px}
 .tv{position:relative}
 .tv .screen{border:10px solid #050a1c;border-radius:14px;box-shadow:0 0 0 2px var(--gold),0 30px 80px rgba(0,0,0,.6),0 0 90px rgba(226,185,86,.18);overflow:hidden;aspect-ratio:16/9;background:#000}
 .tv img{display:block;width:100%;height:100%;object-fit:cover}
@@ -75,9 +88,11 @@ h2{font-size:clamp(28px,3.6vw,40px);line-height:1.1;margin:0 0 10px;text-wrap:ba
 .card ul{margin:0;padding-inline-start:18px;color:var(--soft)}.card li{margin:4px 0}
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;counter-reset:s}
 .step{border-top:2px solid var(--gold);padding-top:16px}
-.step b{display:block;font-size:19px;margin-bottom:6px}
-.step p{margin:0;color:var(--soft)}
-.step code{background:var(--card);padding:2px 8px;border-radius:6px;color:var(--gold2);font-size:17px}
+.step b{display:block;font-size:17px;margin-bottom:6px}
+.step p{margin:0;color:var(--soft);font-size:15px;line-height:1.6}
+.usb{margin:22px 0 0;padding:14px 18px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--soft);font-size:15px;line-height:1.7}
+.usb a{color:var(--gold);font-weight:700}
+.step code{background:var(--card);padding:2px 8px;border-radius:6px;color:var(--gold2);font-size:15px}
 .priv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
 .priv div{border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center}
 .priv strong{display:block;font-size:20px;color:var(--gold2)}
@@ -86,13 +101,26 @@ h2{font-size:clamp(28px,3.6vw,40px);line-height:1.1;margin:0 0 10px;text-wrap:ba
 .spec b{color:var(--ink);font-weight:600}
 .yt{position:fixed;inset-inline-end:16px;bottom:16px;z-index:6;width:min(440px,calc(100vw - 32px));border:1.5px solid var(--gold);border-radius:12px;overflow:hidden;background:#050a1c;box-shadow:0 16px 40px rgba(0,0,0,.5)}
 .ytbar{display:flex;align-items:center;gap:8px;padding:6px 8px 6px 12px;background:var(--bg);border-bottom:1px solid var(--line)}
-.ytbar strong{font-size:14px;color:var(--gold2);margin-inline-end:auto;white-space:nowrap}
+.ytbar strong{font-size:14px;color:var(--gold2);margin-inline-end:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:420px){.ytbar{gap:6px}.ytbar strong{font-size:13px}.ytc,.ytx{width:32px;height:32px}}
 .ytbox{position:relative;aspect-ratio:16/9}.ytbox iframe,#ytp{position:absolute;inset:0;width:100%;height:100%;border:0}
 .ytx{flex:none;width:34px;height:34px;border-radius:50%;background:none;border:1px solid var(--gold);color:var(--ink);font-size:18px;line-height:1;cursor:pointer}
 .yts{display:flex;align-items:center;gap:6px;min-height:34px;padding:0 12px;border-radius:17px;border:0;background:var(--gold);color:#1a1405;font:inherit;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
 .yts[hidden],.ythint[hidden]{display:none}.ythint{font-size:13px;line-height:1.3;color:var(--soft);text-align:end}
-.ytx:focus-visible,.yts:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+.ytc{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:none;border:1px solid var(--line);color:var(--ink);cursor:pointer}
+.ytc .i-play,.ytc.paused .i-pause,.ytc .i-off,.ytc.muted .i-on{display:none}.ytc.paused .i-play,.ytc.muted .i-off{display:inline}
+.ytc:focus-visible,.ytx:focus-visible,.yts:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
 @media(max-width:600px){.yt{width:calc(100vw - 20px);bottom:10px;inset-inline-end:10px}}
+.strip img{cursor:zoom-in}
+.lb{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;background:rgba(3,7,20,.94)}
+.lb[hidden]{display:none}
+.lbbar{display:flex;align-items:center;gap:10px;padding:10px 14px;color:var(--soft);font-size:15px}
+.lbbar span{margin-inline-end:auto}
+.lbbar button{width:44px;height:44px;border-radius:50%;border:1px solid var(--gold);background:none;color:var(--gold2);font-size:22px;line-height:1;cursor:pointer}
+.lbbar button:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+.lbv{flex:1;overflow:auto;display:grid;place-items:center;padding:0 12px 16px}
+.lbv img{max-width:100%;max-height:100%;border-radius:10px;cursor:zoom-in}
+.lb.z .lbv{place-items:start}.lb.z .lbv img{max-width:none;max-height:none;width:200%;cursor:zoom-out}
 footer{border-top:1px solid var(--line);padding:28px 0;color:var(--soft);font-size:14px}
 footer{background:rgba(5,10,28,.6)}
 .fgrid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:28px;padding-bottom:22px}
@@ -128,7 +156,7 @@ footer p{margin:0 0 14px;max-width:36em}
       <a href="#install"><span class="en">Install</span><span class="ar">التثبيت</span></a>
       <a href="#privacy"><span class="en">Privacy</span><span class="ar">الخصوصية</span></a>
     </nav>
-    <a class="hdl" id="hdl" href="https://github.com/ynselmahdi-cyber/Miqaty-TV-APK/releases/latest"><span class="en">Download</span><span class="ar">تحميل</span></a>
+    <a class="hdl" id="hdl" href="#download"><span class="en">Download</span><span class="ar">تحميل</span></a>
     <button class="lang" id="lang" type="button"><span class="en">العربية</span><span class="ar">English</span></button>
   </div>
 </header>
@@ -139,10 +167,14 @@ footer p{margin:0 0 14px;max-width:36em}
     <div>
       <h1><span class="en">Prayer times and adhan, <span>made for your TV</span></span><span class="ar">أوقات الصلاة والأذان، <span>مصممة لشاشة التلفاز</span></span></h1>
       <p class="lead"><span class="en">Miqaty turns your Android TV into a prayer clock: accurate times calculated on the device, a full-screen adhan, iqama reminders, Quran and adhkar, all with the remote. No account, no ads.</span><span class="ar">ميقاتي يحوّل تلفاز أندرويد إلى ساعة للصلاة: أوقات دقيقة تُحسب على الجهاز، أذان بملء الشاشة، تذكير بالإقامة، القرآن والأذكار، وكل ذلك بجهاز التحكم. بلا حساب ولا إعلانات.</span></p>
-      <div class="cta" id="cta">
-        <a class="btn" href="https://github.com/ynselmahdi-cyber/Miqaty-TV-APK/releases/latest"><span class="en">Download the APK</span><span class="ar">تحميل التطبيق</span></a>
-        <a class="btn ghost" href="https://apkpure.com/p/com.ynselmahdi.miqaty.tv">APKPure</a>
-        <div class="code"><small><span class="en">Downloader code</span><span class="ar">رمز Downloader</span></small><strong>2676598</strong></div>
+      <div class="dl" id="download">
+        <p class="dlt"><span class="en">3 ways to download the app</span><span class="ar">3 طرق لتحميل التطبيق</span></p>
+        <div class="cta" id="cta">
+          <a class="dc" href="https://github.com/ynselmahdi-cyber/Miqaty-TV-APK/releases/latest"><strong>GitHub</strong><small>Releases · APK</small></a>
+          <a class="dc" href="https://apkpure.com/p/com.ynselmahdi.miqaty.tv"><strong>APKPure</strong><small>apkpure.com</small></a>
+          <a class="dc" href="http://aftv.news/2676598"><strong>AFTV News</strong><small><span class="en">Downloader code</span><span class="ar">رمز Downloader</span> <b>2676598</b></small></a>
+        </div>
+        <a class="howto" href="#install"><span class="en">How to install on your TV ›</span><span class="ar">كيفية التثبيت على التلفاز ‹</span></a>
       </div>
       <p class="note"><span class="en">Free · Android TV and Google TV · Android 8.0 or newer</span><span class="ar">مجاني · Android TV و Google TV · أندرويد <bdi dir="ltr">8.0</bdi> أو أحدث</span></p>
     </div>
@@ -156,7 +188,7 @@ footer p{margin:0 0 14px;max-width:36em}
 <section class="band" id="screens">
   <div class="wrap">
     <h2><span class="en">See it on the TV</span><span class="ar">شاهده على التلفاز</span></h2>
-    <p class="sub"><span class="en">Real screenshots from an Android TV at 1080p.</span><span class="ar">لقطات حقيقية من تلفاز أندرويد بدقة 1080p.</span></p>
+    <p class="sub"><span class="en">Real screenshots from the TV. Tap a picture to enlarge it.</span><span class="ar">لقطات حقيقية من على التلفاز. اضغط على الصورة لتكبيرها.</span></p>
     <div class="gal">
       <div class="strip" id="strip">
         <figure><img loading="lazy" src="img/adhan_screen.jpg" alt="Full-screen adhan for Maghrib"><figcaption><span class="en">Full-screen adhan, shown over any app</span><span class="ar">الأذان بملء الشاشة فوق أي تطبيق</span></figcaption></figure>
@@ -201,13 +233,13 @@ footer p{margin:0 0 14px;max-width:36em}
 <section class="band" id="install">
   <div class="wrap">
     <h2><span class="en">Install in three steps</span><span class="ar">التثبيت في ثلاث خطوات</span></h2>
-    <p class="sub"><span class="en">Miqaty is installed with the free Downloader app on your TV.</span><span class="ar">يُثبَّت ميقاتي بواسطة تطبيق Downloader المجاني على التلفاز.</span></p>
+    <p class="sub"><span class="en">You can also install Miqaty manually with the free Downloader app on your TV.</span><span class="ar">يمكن أيضاً تثبيت ميقاتي يدوياً عبر تطبيق Downloader المجاني على التلفاز.</span></p>
     <div class="steps">
-      <div class="step"><b><span class="en">1 · Get Downloader</span><span class="ar">1 · ثبّت Downloader</span></b><p><span class="en">Install Downloader by AFTVnews from the Play Store on your TV.</span><span class="ar">ثبّت تطبيق Downloader من AFTVnews من متجر Play على التلفاز.</span></p></div>
+      <div class="step"><b><span class="en">1 · Get Downloader</span><span class="ar">1 · ثبّت Downloader</span></b><p><span class="en">Install <a href="https://aftvnews.com/downloader">Downloader by AFTVnews</a> from the <a href="https://play.google.com/store/apps/details?id=com.esaba.downloader">Play Store (Google Play)</a> on your TV.</span><span class="ar">ثبّت تطبيق <a href="https://aftvnews.com/downloader">Downloader من AFTVnews</a> من <a href="https://play.google.com/store/apps/details?id=com.esaba.downloader">Play Store أو Google Play</a> على التلفاز.</span></p></div>
       <div class="step"><b><span class="en">2 · Enter the code</span><span class="ar">2 · أدخل الرمز</span></b><p><span class="en">Open Downloader, type <code>2676598</code> and press Go.</span><span class="ar">افتح Downloader، واكتب <code>2676598</code> ثم اضغط Go.</span></p></div>
       <div class="step"><b><span class="en">3 · Install</span><span class="ar">3 · ثبّت</span></b><p><span class="en">Press Install. If it is blocked, allow Downloader in Settings › Apps › Install unknown apps.</span><span class="ar">اضغط Install. إذا كان محظوراً، اسمح لـ Downloader من الإعدادات › التطبيقات › تثبيت التطبيقات غير المعروفة.</span></p></div>
     </div>
-    <p class="note"><span class="en">Or download the APK directly from <a href="https://github.com/ynselmahdi-cyber/Miqaty-TV-APK/releases/latest">GitHub Releases</a> or <a href="https://apkpure.com/p/com.ynselmahdi.miqaty.tv">APKPure</a>.</span><span class="ar">أو حمّل الملف مباشرة من <a href="https://github.com/ynselmahdi-cyber/Miqaty-TV-APK/releases/latest">GitHub Releases</a> أو <a href="https://apkpure.com/p/com.ynselmahdi.miqaty.tv">APKPure</a>.</span></p>
+    <p class="usb"><span class="en">If you don't use Downloader, download the app on a computer or phone from the <a href="#download">download section</a>, then move it to the TV by USB, Bluetooth, or any other app that sends files from a phone to a TV, such as Send Files to TV, and open it on the TV to install.</span><span class="ar">إذا كنت لا تستخدم Downloader، حمّل التطبيق على الحاسوب أو الهاتف من <a href="#download">قسم التحميل</a>، ثم انقله إلى التلفاز عبر USB أو Bluetooth أو أي تطبيق آخر ينقل الملفات من الهاتف إلى التلفاز مثل Send Files to TV، وافتحه على التلفاز لتثبيته.</span></p>
   </div>
 </section>
 
@@ -253,11 +285,22 @@ footer p{margin:0 0 14px;max-width:36em}
 </footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Screenshot">
+  <div class="lbbar"><span id="lbcap"></span>
+    <button type="button" id="lbprev" aria-label="Previous">‹</button>
+    <button type="button" id="lbnext" aria-label="Next">›</button>
+    <button type="button" id="lbzoom" aria-label="Zoom">+</button>
+    <button type="button" id="lbclose" aria-label="Close">×</button>
+  </div>
+  <div class="lbv" id="lbv"><img id="lbimg" alt=""></div>
+</div>
 <div class="yt" id="yt" hidden>
   <div class="ytbar">
     <strong><span class="en">Intro video</span><span class="ar">فيديو تعريفي</span></strong>
     <button class="yts" id="yts" type="button"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg><span class="en">Tap for sound</span><span class="ar">تشغيل الصوت</span></button>
     <span class="ythint" id="ythint" hidden><span class="en">Tap the speaker icon for sound</span><span class="ar">اضغط على أيقونة الصوت</span></span>
+    <button class="ytc" id="ytpp" type="button" aria-label="Pause"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" fill="currentColor" d="M7 5h4v14H7zm6 0h4v14h-4z"/><path class="i-play" fill="currentColor" d="M8 5v14l11-7z"/></svg></button>
+    <button class="ytc" id="ytmu" type="button" aria-label="Mute"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4z"/><path class="i-on" fill="currentColor" d="M16.5 12a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/><path class="i-off" fill="none" stroke="currentColor" stroke-width="2" d="M16 9l5 6M21 9l-5 6"/></svg></button>
     <button class="ytx" id="ytx" type="button" aria-label="Close video">×</button>
   </div>
   <div class="ytbox"><div id="ytp"></div></div>
@@ -278,6 +321,19 @@ footer p{margin:0 0 14px;max-width:36em}
   document.getElementById('next').addEventListener('click', () => move(1));
   strip.tabIndex = 0;
   strip.addEventListener('keydown', e => { if (e.key === 'ArrowRight') move(root.dir === 'rtl' ? -1 : 1); if (e.key === 'ArrowLeft') move(root.dir === 'rtl' ? 1 : -1); });
+  const lb = document.getElementById('lb'), lbimg = document.getElementById('lbimg'), lbcap = document.getElementById('lbcap'), lbz = document.getElementById('lbzoom');
+  const figs = [...document.querySelectorAll('#strip figure')]; let cur = 0, lastFocus = null;
+  const showLb = i => { cur = (i + figs.length) % figs.length; const im = figs[cur].querySelector('img'); lbimg.src = im.src; lbimg.alt = im.alt; lbcap.textContent = (root.lang === 'ar' ? figs[cur].querySelector('figcaption .ar') : figs[cur].querySelector('figcaption .en')).textContent; lb.classList.remove('z'); lbz.textContent = '+'; };
+  const openLb = i => { lastFocus = document.activeElement; showLb(i); lb.hidden = false; document.body.style.overflow = 'hidden'; document.getElementById('lbclose').focus(); };
+  const closeLb = () => { lb.hidden = true; document.body.style.overflow = ''; if (lastFocus) lastFocus.focus(); };
+  const zoom = () => { lb.classList.toggle('z'); lbz.textContent = lb.classList.contains('z') ? '−' : '+'; };
+  figs.forEach((f, i) => { const im = f.querySelector('img'); im.tabIndex = 0; im.addEventListener('click', () => openLb(i)); im.addEventListener('keydown', e => { if (e.key === 'Enter') openLb(i); }); });
+  document.getElementById('lbprev').addEventListener('click', () => showLb(cur + (root.dir === 'rtl' ? 1 : -1)));
+  document.getElementById('lbnext').addEventListener('click', () => showLb(cur + (root.dir === 'rtl' ? -1 : 1)));
+  document.getElementById('lbclose').addEventListener('click', closeLb);
+  lbz.addEventListener('click', zoom); lbimg.addEventListener('click', zoom);
+  lb.addEventListener('click', e => { if (e.target.id === 'lbv') closeLb(); });
+  document.addEventListener('keydown', e => { if (lb.hidden) return; if (e.key === 'Escape') closeLb(); if (e.key === 'ArrowRight') showLb(cur + (root.dir === 'rtl' ? -1 : 1)); if (e.key === 'ArrowLeft') showLb(cur + (root.dir === 'rtl' ? 1 : -1)); });
   const m = document.getElementById('mail');
   if (m) { const a = m.dataset.u + '@' + m.dataset.d; m.href = 'mailto:' + a; m.firstElementChild.textContent = a; }
   if (window.QRCode) { for (const q of document.querySelectorAll('.qrc')) { try { new QRCode(q, { text: q.dataset.url, width: 200, height: 200, colorDark: '#0a1636', colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel.M }); } catch (e) {} } }
@@ -298,6 +354,10 @@ footer p{margin:0 0 14px;max-width:36em}
   const blocked = () => {
     sound = false; player.mute(); player.playVideo(); yts.hidden = true; hint.hidden = false;
   };
+  const pp = document.getElementById('ytpp'), mu = document.getElementById('ytmu');
+  const sync = () => { if (!player || !player.getPlayerState) return; try { pp.classList.toggle('paused', player.getPlayerState() !== YT.PlayerState.PLAYING); mu.classList.toggle('muted', player.isMuted()); } catch (e) {} };
+  pp.addEventListener('click', () => { if (!player) return; if (player.getPlayerState() === YT.PlayerState.PLAYING) player.pauseVideo(); else player.playVideo(); setTimeout(sync, 200); });
+  mu.addEventListener('click', () => { if (!player) return; if (player.isMuted()) { player.unMute(); player.setVolume(100); sound = true; yts.hidden = true; hint.hidden = true; stopListening(); } else player.mute(); setTimeout(sync, 200); });
   const first = e => { if (e.target.closest && e.target.closest('#yt')) return; turnOn(); };
   const touch = window.matchMedia && matchMedia('(pointer: coarse)').matches;
   const foot = document.querySelector('footer');
@@ -316,6 +376,7 @@ footer p{margin:0 0 14px;max-width:36em}
           else { e.target.unMute(); e.target.setVolume(100); e.target.playVideo(); fallbackT = setTimeout(() => { if (player.getPlayerState() !== YT.PlayerState.PLAYING || player.isMuted()) blocked(); }, 3000); }
         },
         onStateChange: e => {
+          setTimeout(sync, 100);
           if (e.data === YT.PlayerState.PAUSED && sound && Date.now() - tOn < 2500) { clearTimeout(fallbackT); blocked(); }
           if (e.data === YT.PlayerState.PLAYING && sound && (player.isMuted() || player.getVolume() < 100) && Date.now() - tOn < 4000) { player.unMute(); player.setVolume(100); }
           if (e.data === YT.PlayerState.PLAYING && !player.isMuted()) { sound = true; yts.hidden = true; hint.hidden = true; stopListening(); }

@@ -29,7 +29,10 @@
 3. Open **Downloader**, enter the short code **`2676598`**, and press **Go**.
 4. Follow the on-screen prompt to install **Miqaty**.
 
-### Method 2: Direct APK Download
+### Method 2: APKPure
+Get Miqaty from [APKPure](https://apkpure.com/p/com.ynselmahdi.miqaty.tv).
+
+### Method 3: Direct APK Download
 Download `Miqaty-1.0.0.apk` directly from the [Releases](https://github.com/ynselmahdi-cyber/Miqaty-TV-APK/releases) page and sideload it via USB or ADB (`adb install -r Miqaty-1.0.0.apk`).
 
 ---
@@ -39,7 +42,7 @@ Download `Miqaty-1.0.0.apk` directly from the [Releases](https://github.com/ynse
 ### 🕌 Accurate Prayer Times & Offline Engine
 - **12 Calculation Methods:** Muslim World League (default), Umm al-Qura, Egyptian General Authority, Karachi, ISNA (North America), Turkey (Diyanet), Kuwait, Qatar, Dubai, Singapore, Tehran, plus custom Fajr/Isha angles (10°–22°).
 - **Madhab & Fine-Tuning:** Supports Shafi/Maliki/Hanbali and Hanafi Asr calculations, per-prayer manual minute offsets, and 12h/24h time formats.
-- **Offline City Database:** Includes a built-in offline city database (`cities.bin`) alongside optional GPS/network and IP-based location detection.
+- **Offline City Database:** Includes a built-in offline city database (`cities.bin`) or an approximate location from your network (requested only when you press a location button).
 - **Hijri & Gregorian Calendar:** Displays live countdowns to the next prayer, Hijri dates, and Islamic occasions.
 
 ### 🔊 Adhan, Iqama & Morning Adhkar
@@ -49,13 +52,13 @@ Download `Miqaty-1.0.0.apk` directly from the [Releases](https://github.com/ynse
 
 ### 📖 Quran, Adhkar, Qibla & Local Discovery
 - **Quran Player:** Uthmani Quran text with audio streaming from over 50 reciters via `mp3quran.net`, plus Eid Takbirat recordings.
-- **Daily Adhkar:** Built-in morning and evening Adhkar with offline audio playback.
-- **Qibla Compass:** Offline great-circle bearing and distance calculation to the Kaaba.
+- **Daily Adhkar:** Adhkar and duas, with morning Adhkar at sunrise. Some recordings are built in (offline), more are streamed.
+- **Qibla Direction:** Offline great-circle bearing and distance calculation to the Kaaba.
 - **Mosques & Halal Food Map:** Interactive OpenStreetMap-powered hub to locate nearby mosques and halal restaurants, plus local weather and air quality forecasts.
 
 ### 🎨 Android TV Customization & Floating Widget
 - **12 Visual Themes:** Golden Night, Emerald, Royal Blue, Light Sand, Night Purple, Pure Black, Royal Burgundy, Chefchaouen Blue, Slate Gray, Mint Green, Night Mode, and Light Mode.
-- **15 Clock Faces:** Multiple analog and digital clock styles designed for large TV screens.
+- **Clock Faces:** 12 clock-face designs plus an Andalusian face, made for large TV screens.
 - **Floating & PiP Widget:** Optional overlay widget that displays the clock and next prayer countdown over the TV home screen or system screensaver.
 - **Bilingual Interface:** Full support for **English** and **Arabic** (with complete RTL layout support).
 

@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Miqaty · Prayer times for Android TV</title>
+<meta name="description" content="Miqaty: prayer times, full-screen adhan, iqama reminders, Quran and adhkar for Android TV. No account, no ads.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, devotional, precise, like the app on the living-room TV
+   IDEA: the app's own zellige wall and gold emblem, then the TV in the sitting room
+   PICTURE: a framed TV showing the real Miqaty home screen, gold rim, soft glow
+   COLOUR and TYPE: the app's own navy field, gold for times and the brand, ivory text; Outfit (the app's font) + Noto Naskh Arabic
+   LAYOUT: hero with the TV, gallery strip, six feature cards, install steps, privacy band, footer */
+:root{color-scheme:dark;--bg:#0a1636;--bg2:#0e1d45;--card:#12245a;--line:#24397a;--ink:#f4efe2;--soft:#b9c2dc;--gold:#e2b956;--gold2:#f3d58a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:linear-gradient(rgba(8,18,48,.82),rgba(8,18,48,.9)),url(img/pattern_bg.jpg) center/cover fixed var(--bg);color:var(--ink);font:16px/1.6 "Outfit",system-ui,sans-serif;overflow-x:clip}
+html[lang=ar] body{font-family:"Noto Naskh Arabic","Outfit",serif;font-size:17px}
+.ar{display:none}html[lang=ar] .ar{display:revert}html[lang=ar] .en{display:none}
+a{color:var(--gold2)}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(5vw,16px)}
+.banner{display:block;width:100%;aspect-ratio:16/7;object-fit:cover;object-position:center 58%;border-bottom:1px solid var(--line)}
+@media(max-width:700px){.banner{aspect-ratio:16/9}}
+.brand img{width:34px;height:34px}
+header{position:sticky;top:0;z-index:5;background:rgba(10,22,54,.86);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:20px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--gold);font-weight:700;font-size:22px}
+.brand b{font-family:"Noto Naskh Arabic",serif;font-weight:700}
+.links{display:flex;gap:18px;margin-inline-start:auto;flex-wrap:wrap}
+.links a{color:var(--soft);text-decoration:none;font-size:15px}.links a:hover{color:var(--gold2)}
+.lang{min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--gold);background:none;color:var(--gold2);font:inherit;cursor:pointer}
+.lang:focus-visible,.btn:focus-visible,.gal button:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+.hero{position:relative;padding:clamp(36px,6vw,80px) 0 clamp(40px,6vw,80px);background:radial-gradient(ellipse at 70% 40%,rgba(30,62,140,.55) 0%,transparent 62%)}
+.hgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center;position:relative}
+h1{font-size:clamp(34px,5vw,54px);line-height:1.08;margin:0 0 18px;text-wrap:balance;font-weight:600}
+h1 span{color:var(--gold)}
+.lead{color:var(--soft);font-size:18px;max-width:34em;margin:0 0 26px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:12px;background:var(--gold);color:#1a1405;font-weight:700;text-decoration:none}
+.btn:hover{background:var(--gold2)}
+.btn.ghost{background:none;color:var(--gold2);border:1px solid var(--gold)}.btn.ghost:hover{background:rgba(226,185,86,.12)}
+.code{display:inline-flex;flex-direction:column;padding:6px 16px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.code small{color:var(--soft);font-size:13px}.code strong{font-size:22px;letter-spacing:.06em;color:var(--gold2)}
+.note{color:var(--soft);font-size:14px;margin-top:14px}
+.tv{position:relative}
+.tv .screen{border:10px solid #050a1c;border-radius:14px;box-shadow:0 0 0 2px var(--gold),0 30px 80px rgba(0,0,0,.6),0 0 90px rgba(226,185,86,.18);overflow:hidden;aspect-ratio:16/9;background:#000}
+.tv img{display:block;width:100%;height:100%;object-fit:cover}
+.tv .stand{width:28%;height:14px;margin:0 auto;background:linear-gradient(#141c36,#060a18);border-radius:0 0 10px 10px}
+section{position:relative}
+.band{padding:clamp(40px,6vw,80px) 0}
+.alt{background:rgba(14,29,69,.72)}
+h2{font-size:clamp(28px,3.6vw,40px);line-height:1.1;margin:0 0 10px;text-wrap:balance;font-weight:600}
+.sub{color:var(--soft);margin:0 0 28px;max-width:44em}
+.gal{position:relative}
+.strip{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:thin}
+.strip figure{flex:0 0 min(78%,640px);margin:0;scroll-snap-align:start}
+.strip img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;border:1px solid var(--line);display:block}
+.strip figcaption{color:var(--soft);font-size:15px;margin-top:8px}
+.gbtn{display:flex;gap:10px;margin-top:10px}
+.gal button{width:44px;height:44px;border-radius:50%;border:1px solid var(--gold);background:none;color:var(--gold2);font-size:20px;cursor:pointer}
+.feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.card h3{margin:0 0 10px;font-size:20px;color:var(--gold2);display:flex;gap:10px;align-items:center}
+.card svg{flex:none}
+.card ul{margin:0;padding-inline-start:18px;color:var(--soft)}.card li{margin:4px 0}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;counter-reset:s}
+.step{border-top:2px solid var(--gold);padding-top:16px}
+.step b{display:block;font-size:19px;margin-bottom:6px}
+.step p{margin:0;color:var(--soft)}
+.step code{background:var(--card);padding:2px 8px;border-radius:6px;color:var(--gold2);font-size:17px}
+.priv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.priv div{border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center}
+.priv strong{display:block;font-size:20px;color:var(--gold2)}
+.priv span{color:var(--soft);font-size:15px}
+.spec{display:flex;flex-wrap:wrap;gap:10px 28px;color:var(--soft);margin-top:26px;font-size:15px}
+.spec b{color:var(--ink);font-weight:600}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--soft);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+@media(max-width:900px){.hgrid{grid-template-columns:minmax(0,1fr)}.feat{grid-template-columns:repeat(2,minmax(0,1fr))}.priv{grid-template-columns:repeat(2,minmax(0,1fr))}.links a{display:none}}
+@media(max-width:600px){.feat,.steps{grid-template-columns:minmax(0,1fr)}.strip figure{flex-basis:88%}}
+@media(prefers-reduced-motion:no-preference){.tv .screen{animation:glow 6s ease-in-out infinite}@keyframes glow{50%{box-shadow:0 0 0 2px var(--gold),0 30px 80px rgba(0,0,0,.6),0 0 130px rgba(226,185,86,.3)}}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="moon" viewBox="0 0 24 24"><path fill="currentColor" d="M14.5 2.5a9.5 9.5 0 1 0 7 15.9A8 8 0 0 1 14.5 2.5Z"/></symbol>
+  </defs>
+</svg>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top"><img src="img/emblem.png" alt="" width="34" height="34">Miqaty <b>ميقاتي</b></a>
+    <nav class="links">
+      <a href="#screens"><span class="en">Screens</span><span class="ar">الشاشات</span></a>
+      <a href="#features"><span class="en">Features</span><span class="ar">المزايا</span></a>
+      <a href="#install"><span class="en">Install</span><span class="ar">التثبيت</span></a>
+      <a href="#privacy"><span class="en">Privacy</span><span class="ar">الخصوصية</span></a>
+    </nav>
+    <button class="lang" id="lang" type="button"><span class="en">العربية</span><span class="ar">English</span></button>
+  </div>
+</header>
+
+<video class="banner" id="top" src="img/intro.mp4" poster="img/intro_poster.jpg" autoplay muted loop playsinline preload="auto" aria-label="Miqaty ميقاتي — صلاتك.. ميقات روحك، وموعدك الأسمى مع الله"></video>
+<section class="hero">
+  <div class="wrap hgrid">
+    <div>
+      <h1><span class="en">Prayer times and adhan, <span>made for your TV</span></span><span class="ar">أوقات الصلاة والأذان، <span>مصممة لشاشة التلفاز</span></span></h1>
+      <p class="lead"><span class="en">Miqaty turns your Android TV into a prayer clock: accurate times calculated on the device, a full-screen adhan, iqama reminders, Quran and adhkar, all with the remote. No account, no ads.</span><span class="ar">ميقاتي يحوّل تلفاز أندرويد إلى ساعة للصلاة: أوقات دقيقة تُحسب على الجهاز، أذان بملء الشاشة، تذكير بالإقامة، القرآن والأذكار، وكل ذلك بجهاز التحكم. بلا حساب ولا إعلانات.</span></p>
+      <div class="cta">
+        <a class="btn" href="https://github.com/ynselmahdi-cyber/Miqaty-TV-APK/releases/latest"><span class="en">Download the APK</span><span class="ar">تحميل التطبيق</span></a>
+        <a class="btn ghost" href="https://apkpure.com/p/com.ynselmahdi.miqaty.tv">APKPure</a>
+        <div class="code"><small><span class="en">Downloader code</span><span class="ar">رمز Downloader</span></small><strong>2676598</strong></div>
+      </div>
+      <p class="note"><span class="en">Free · Android TV and Google TV · Android 8.0 or newer</span><span class="ar">مجاني · Android TV و Google TV · أندرويد 8.0 أو أحدث</span></p>
+    </div>
+    <div class="tv">
+      <div class="screen"><img src="img/home_eng.jpg" alt="Miqaty home screen on a TV: clock, prayer times, Hijri date and weather"></div>
+      <div class="stand"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="screens">
+  <div class="wrap">
+    <h2><span class="en">See it on the TV</span><span class="ar">شاهده على التلفاز</span></h2>
+    <p class="sub"><span class="en">Real screenshots from an Android TV at 1080p.</span><span class="ar">لقطات حقيقية من تلفاز أندرويد بدقة 1080p.</span></p>
+    <div class="gal">
+      <div class="strip" id="strip">
+        <figure><img loading="lazy" src="img/adhan_screen.jpg" alt="Full-screen adhan for Maghrib"><figcaption><span class="en">Full-screen adhan, shown over any app</span><span class="ar">الأذان بملء الشاشة فوق أي تطبيق</span></figcaption></figure>
+        <figure><img loading="lazy" src="img/sunrise_dua.jpg" alt="Morning adhkar at sunrise"><figcaption><span class="en">Morning adhkar at sunrise</span><span class="ar">أذكار الصباح عند الشروق</span></figcaption></figure>
+        <figure><img loading="lazy" src="img/appearnce_themes_and_clocks.jpg" alt="Themes and clock styles"><figcaption><span class="en">12 colour themes and many clock faces</span><span class="ar">12 لوناً وعدة أشكال للساعة</span></figcaption></figure>
+        <figure><img loading="lazy" src="img/mosques_maps.jpg" alt="Nearby mosques on a map"><figcaption><span class="en">Nearby mosques and halal restaurants</span><span class="ar">المساجد والمطاعم الحلال القريبة</span></figcaption></figure>
+        <figure><img loading="lazy" src="img/weather_screen.jpg" alt="Weather screen"><figcaption><span class="en">Weather and air quality</span><span class="ar">الطقس وجودة الهواء</span></figcaption></figure>
+        <figure><img loading="lazy" src="img/en_privacy.jpg" alt="Privacy screen"><figcaption><span class="en">A clear privacy screen inside the app</span><span class="ar">شاشة خصوصية واضحة داخل التطبيق</span></figcaption></figure>
+      </div>
+      <div class="gbtn"><button type="button" id="prev" aria-label="Previous">‹</button><button type="button" id="next" aria-label="Next">›</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="features">
+  <div class="wrap" style="position:relative">
+    <h2><span class="en">Everything for the five prayers</span><span class="ar">كل ما تحتاجه للصلوات الخمس</span></h2>
+    <p class="sub"><span class="en">Every feature below is in the app today.</span><span class="ar">كل الميزات التالية موجودة في التطبيق الآن.</span></p>
+    <div class="feat">
+      <div class="card"><h3><svg width="22" height="22"><use href="#moon"/></svg><span class="en">Prayer times</span><span class="ar">أوقات الصلاة</span></h3>
+        <ul class="en"><li>12 calculation methods, including MWL, Umm al-Qura, Egypt, ISNA and Diyanet, or custom angles</li><li>Asr: Shafi or Hanafi</li><li>Adjust each prayer by minutes</li><li>Calculated on the TV, no internet needed once your city is set</li><li>Pick your city from a built-in list, even offline</li></ul>
+        <ul class="ar"><li>12 طريقة حساب، منها رابطة العالم الإسلامي وأم القرى والهيئة المصرية وISNA وديانت، أو زوايا مخصصة</li><li>العصر: الشافعي أو الحنفي</li><li>تعديل كل صلاة بالدقائق</li><li>الحساب على التلفاز نفسه، بلا إنترنت بعد تحديد المدينة</li><li>اختيار المدينة من قائمة مدمجة حتى بلا إنترنت</li></ul></div>
+      <div class="card"><h3><svg width="22" height="22"><use href="#moon"/></svg><span class="en">Adhan and iqama</span><span class="ar">الأذان والإقامة</span></h3>
+        <ul class="en"><li>Full-screen adhan that plays in the background</li><li>A choice of adhans per prayer, with Fajr and Maghribi recitations</li><li>Volume per prayer, preview and mute</li><li>Reminder before the adhan, iqama countdown and tones</li><li>Quiet hours, with Fajr always on if you want</li></ul>
+        <ul class="ar"><li>أذان بملء الشاشة يعمل في الخلفية</li><li>اختيار الأذان لكل صلاة، مع أذان خاص بالفجر وأذان مغربي</li><li>مستوى صوت لكل صلاة، معاينة وكتم</li><li>تذكير قبل الأذان، وعدّ تنازلي للإقامة مع نغماتها</li><li>ساعات الهدوء، مع إبقاء أذان الفجر إن شئت</li></ul></div>
+      <div class="card"><h3><svg width="22" height="22"><use href="#moon"/></svg><span class="en">Quran and adhkar</span><span class="ar">القرآن والأذكار</span></h3>
+        <ul class="en"><li>Full Uthmani Quran text, readable offline</li><li>Recitations from many reciters, grouped by country</li><li>Adhkar and duas, morning adhkar at sunrise</li><li>A new verse, hadith or dua on screen every 30 minutes</li><li>Eid takbirat</li></ul>
+        <ul class="ar"><li>نص المصحف العثماني كاملاً، يُقرأ بلا إنترنت</li><li>تلاوات لقرّاء كثيرين مرتّبين حسب البلد</li><li>الأذكار والأدعية، وأذكار الصباح عند الشروق</li><li>آية أو حديث أو دعاء جديد على الشاشة كل 30 دقيقة</li><li>تكبيرات العيد</li></ul></div>
+      <div class="card"><h3><svg width="22" height="22"><use href="#moon"/></svg><span class="en">Around you</span><span class="ar">من حولك</span></h3>
+        <ul class="en"><li>Qibla direction from your location</li><li>Mosques and halal restaurants on a map (OpenStreetMap)</li><li>Scan a QR code to open a place on your phone</li><li>Weather and air quality</li></ul>
+        <ul class="ar"><li>اتجاه القبلة من موقعك</li><li>المساجد والمطاعم الحلال على الخريطة (OpenStreetMap)</li><li>امسح رمز QR لفتح المكان على هاتفك</li><li>الطقس وجودة الهواء</li></ul></div>
+      <div class="card"><h3><svg width="22" height="22"><use href="#moon"/></svg><span class="en">Made for the TV</span><span class="ar">مصمم للتلفاز</span></h3>
+        <ul class="en"><li>Every screen works with the remote's arrows and OK</li><li>Live clock, next-prayer countdown, Hijri and Gregorian dates</li><li>A floating prayer window over other apps</li><li>12 colour themes and several clock faces</li><li>English and Arabic, with full right-to-left layout</li></ul>
+        <ul class="ar"><li>كل الشاشات تعمل بأسهم جهاز التحكم وزر OK</li><li>ساعة حية، عدّ تنازلي للصلاة القادمة، التاريخ الهجري والميلادي</li><li>نافذة عائمة لأوقات الصلاة فوق التطبيقات الأخرى</li><li>12 لوناً وعدة أشكال للساعة</li><li>العربية والإنجليزية مع واجهة كاملة من اليمين لليسار</li></ul></div>
+      <div class="card"><h3><svg width="22" height="22"><use href="#moon"/></svg><span class="en">Reliable</span><span class="ar">موثوق</span></h3>
+        <ul class="en"><li>Exact alarms, rescheduled after a restart or a time change</li><li>A troubleshooting screen that checks permissions</li><li>Step-by-step battery settings for common devices</li></ul>
+        <ul class="ar"><li>منبّهات دقيقة يُعاد ضبطها بعد إعادة التشغيل أو تغيير الوقت</li><li>شاشة لحل المشاكل تفحص الأذونات</li><li>خطوات إعدادات البطارية لأشهر الأجهزة</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="install">
+  <div class="wrap">
+    <h2><span class="en">Install in three steps</span><span class="ar">التثبيت في ثلاث خطوات</span></h2>
+    <p class="sub"><span class="en">Miqaty is installed with the free Downloader app on your TV.</span><span class="ar">يُثبَّت ميقاتي بواسطة تطبيق Downloader المجاني على التلفاز.</span></p>
+    <div class="steps">
+      <div class="step"><b><span class="en">1 · Get Downloader</span><span class="ar">1 · ثبّت Downloader</span></b><p><span class="en">Install Downloader by AFTVnews from the Play Store on your TV.</span><span class="ar">ثبّت تطبيق Downloader من AFTVnews من متجر Play على التلفاز.</span></p></div>
+      <div class="step"><b><span class="en">2 · Enter the code</span><span class="ar">2 · أدخل الرمز</span></b><p><span class="en">Open Downloader, type <code>2676598</code> and press Go.</span><span class="ar">افتح Downloader، واكتب <code>2676598</code> ثم اضغط Go.</span></p></div>
+      <div class="step"><b><span class="en">3 · Install</span><span class="ar">3 · ثبّت</span></b><p><span class="en">Press Install. If it is blocked, allow Downloader in Settings › Apps › Install unknown apps.</span><span class="ar">اضغط Install. إذا كان محظوراً، اسمح لـ Downloader من الإعدادات › التطبيقات › تثبيت التطبيقات غير المعروفة.</span></p></div>
+    </div>
+    <p class="note"><span class="en">Or download the APK directly from <a href="https://github.com/ynselmahdi-cyber/Miqaty-TV-APK/releases/latest">GitHub Releases</a> or <a href="https://apkpure.com/p/com.ynselmahdi.miqaty.tv">APKPure</a>.</span><span class="ar">أو حمّل الملف مباشرة من <a href="https://github.com/ynselmahdi-cyber/Miqaty-TV-APK/releases/latest">GitHub Releases</a> أو <a href="https://apkpure.com/p/com.ynselmahdi.miqaty.tv">APKPure</a>.</span></p>
+  </div>
+</section>
+
+<section class="band alt" id="privacy">
+  <div class="wrap">
+    <h2><span class="en">Private by design</span><span class="ar">الخصوصية أولاً</span></h2>
+    <p class="sub"><span class="en">Your location and settings stay on your TV. Internet is used only for weather, maps, Quran and adhkar audio, the verse of the day, and finding your approximate location when you ask for it.</span><span class="ar">موقعك وإعداداتك تبقى على التلفاز. يُستخدم الإنترنت فقط للطقس والخرائط وتلاوات القرآن والأذكار وآية اليوم، وتحديد موقعك التقريبي عندما تطلب ذلك.</span></p>
+    <div class="priv">
+      <div><strong><span class="en">No account</span><span class="ar">بلا حساب</span></strong><span><span class="en">Nothing to sign up for</span><span class="ar">لا تسجيل</span></span></div>
+      <div><strong><span class="en">No ads</span><span class="ar">بلا إعلانات</span></strong><span><span class="en">Not now, not later</span><span class="ar">لا الآن ولا لاحقاً</span></span></div>
+      <div><strong><span class="en">No analytics</span><span class="ar">بلا تتبّع</span></strong><span><span class="en">No crash reports either</span><span class="ar">ولا تقارير أعطال</span></span></div>
+      <div><strong><span class="en">Free</span><span class="ar">مجاني</span></strong><span><span class="en">No paid features</span><span class="ar">بلا ميزات مدفوعة</span></span></div>
+    </div>
+    <div class="spec">
+      <span><b><span class="en">Version</span><span class="ar">الإصدار</span></b> 1.0</span>
+      <span><b><span class="en">Requires</span><span class="ar">يتطلب</span></b> <span class="en">Android 8.0+ (TV)</span><span class="ar">أندرويد 8.0+ (تلفاز)</span></span>
+      <span><b><span class="en">Languages</span><span class="ar">اللغات</span></b> <span class="en">English, Arabic</span><span class="ar">العربية، الإنجليزية</span></span>
+      <span><b><span class="en">Size</span><span class="ar">الحجم</span></b> ~111 MB</span>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>Miqaty · ميقاتي</span>
+    <span><span class="en">Made by</span><span class="ar">من تطوير</span> <a href="https://github.com/ynselmahdi-cyber">@ynselmahdi</a></span>
+  </div>
+</footer>
+
+<script>
+{
+  const root = document.documentElement, btn = document.getElementById('lang');
+  const set = l => { root.lang = l; root.dir = l === 'ar' ? 'rtl' : 'ltr'; try { localStorage.setItem('miqaty-lang', l); } catch (e) {} };
+  let saved = null; try { saved = localStorage.getItem('miqaty-lang'); } catch (e) {}
+  set(saved || ((navigator.language || '').startsWith('ar') ? 'ar' : 'en'));
+  btn.addEventListener('click', () => set(root.lang === 'ar' ? 'en' : 'ar'));
+  const strip = document.getElementById('strip');
+  const move = d => { const f = strip.querySelector('figure'); const step = (f ? f.offsetWidth + 16 : 300) * d * (root.dir === 'rtl' ? -1 : 1); strip.scrollBy({ left: step, behavior: 'smooth' }); };
+  document.getElementById('prev').addEventListener('click', () => move(-1));
+  document.getElementById('next').addEventListener('click', () => move(1));
+  strip.tabIndex = 0;
+  strip.addEventListener('keydown', e => { if (e.key === 'ArrowRight') move(root.dir === 'rtl' ? -1 : 1); if (e.key === 'ArrowLeft') move(root.dir === 'rtl' ? 1 : -1); });
+}
+</script>
+</body>
+</html>

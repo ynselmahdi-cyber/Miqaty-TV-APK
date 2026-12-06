@@ -138,6 +138,22 @@ footer p{margin:0 0 14px;max-width:36em}
 @media(max-width:900px){.hgrid{grid-template-columns:minmax(0,1fr)}.feat{grid-template-columns:repeat(2,minmax(0,1fr))}.priv{grid-template-columns:repeat(2,minmax(0,1fr))}.links a{display:none}}
 @media(max-width:600px){.feat,.steps{grid-template-columns:minmax(0,1fr)}.strip figure{flex-basis:88%}}
 @media(prefers-reduced-motion:no-preference){.tv .screen{animation:glow 6s ease-in-out infinite}@keyframes glow{50%{box-shadow:0 0 0 2px var(--gold),0 30px 80px rgba(0,0,0,.6),0 0 130px rgba(226,185,86,.3)}}}
+/* FAQ accordion */
+#faq h2{color:var(--gold)}
+.faq{max-width:52em}
+.fq{border-bottom:1px solid var(--gold);border-bottom-color:rgba(226,185,86,.45)}
+.fq summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 2px;color:var(--gold2);font-size:18px;font-weight:600;line-height:1.4}
+.fq summary{font-family:"Fondamento","Outfit",serif;font-weight:400;font-size:20px}
+html[lang=ar] .fq summary{font-family:"arabswell","Noto Naskh Arabic",serif;font-size:22px;line-height:1.5}
+.fq summary::-webkit-details-marker{display:none}
+.fq summary::after{content:"+";flex:none;width:28px;height:28px;border-radius:50%;border:1px solid var(--gold);display:inline-flex;align-items:center;justify-content:center;color:var(--gold);font-size:20px;line-height:1;transition:transform .2s}
+.fq[open] summary::after{content:"\2212"}
+.fq summary:hover{color:var(--gold)}
+.fq summary:focus-visible{outline:3px solid var(--gold2);outline-offset:2px;border-radius:6px}
+.fq p{margin:0 0 18px;padding:0 44px 0 2px;color:var(--soft);font-size:16px;line-height:1.7}
+html[lang=ar] .fq p{padding:0 2px 0 44px;font-size:17px}
+.fq code{background:var(--card);padding:2px 8px;border-radius:6px;color:var(--gold2)}
+@media(prefers-reduced-motion:reduce){.fq summary::after{transition:none}}
 </style>
 <meta property="og:title" content="Miqaty TV - Prayer Times &amp; Adhan App for Android TV">
 <meta property="og:description" content="Free prayer times app for Android TV and Google TV with automatic adhan, iqama reminders, Quran and adhkar.">
@@ -156,6 +172,86 @@ footer p{margin:0 0 14px;max-width:36em}
   "author": { "@type": "Organization", "name": "YNS-Cyber" },
   "url": "https://ynselmahdi-cyber.github.io/Miqaty-TV-APK/",
   "downloadUrl": ["https://github.com/ynselmahdi-cyber/Miqaty-TV-APK/releases", "https://apkpure.com/p/com.ynselmahdi.miqaty.tv"]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is Miqaty TV?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Miqaty TV is a free prayer times and adhan app made for Android TV and Google TV. It calculates prayer times on the TV, plays a full-screen adhan, and adds iqama reminders, the Quran and adhkar, all controlled with the remote. No account, no ads."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Miqaty play the adhan automatically, with iqama reminders?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. At each prayer time the adhan plays full screen, even over another app, and the app can wake the TV screen. You can choose the adhan for each prayer, including Fajr and Maghribi recitations, set the volume per prayer, get a reminder before the adhan, follow an iqama countdown with tones, and set quiet hours."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I find a nearby mosque and send it to my phone?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Open the map of nearby mosques or halal restaurants and select a place. Press the Phone QR button above the map and a small window shows a QR code for its address. Scan it with your phone camera and the place opens in your phone's maps app, ready for navigation. The map needs an internet connection and uses OpenStreetMap."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Miqaty show the weather?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The weather appears on the main screen, and a weather screen shows the forecast for your city with an animated scene and air quality. Weather data comes from Open-Meteo and needs an internet connection."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I read and listen to the Quran in Miqaty?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The full Uthmani Quran text is built in and can be read without internet. Recitations are streamed from more than 50 reciters, grouped by country, and need an internet connection. Eid takbirat are included too."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Miqaty have adhkar and duas?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Morning adhkar can play at sunrise, and the app includes adhkar and duas, with a dua shown word by word while it plays. A new verse, hadith or dua also appears on the main screen every 30 minutes. Some recordings are built in and others are streamed."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I install Miqaty on Android TV?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Install the free Downloader app on your TV, open it, type the code 2676598 and press Install. You can also download the APK from GitHub Releases or APKPure and move it to the TV by USB, Bluetooth or any app that sends files to a TV."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is Miqaty really free? Do I need an account?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Miqaty is free, with no ads, no account, no analytics and no crash reports. Your location and settings stay on your TV. The internet is used only for weather, maps, Quran and adhkar audio, the verse of the day, and your approximate location when you ask for it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which languages does Miqaty support?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Miqaty is available in English and Arabic, with a full right-to-left layout for Arabic."
+      }
+    }
+  ]
 }
 </script>
 </head>
@@ -277,6 +373,51 @@ footer p{margin:0 0 14px;max-width:36em}
       <span><b><span class="en">Requires</span><span class="ar">يتطلب</span></b> <span class="en">Android 8.0+ (TV)</span><span class="ar">أندرويد <bdi dir="ltr">8.0+</bdi> (تلفاز)</span></span>
       <span><b><span class="en">Languages</span><span class="ar">اللغات</span></b> <span class="en">English, Arabic</span><span class="ar">العربية، الإنجليزية</span></span>
       <span><b><span class="en">Size</span><span class="ar">الحجم</span></b> <bdi dir="ltr">~111 MB</bdi></span>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="faq">
+  <div class="wrap">
+    <h2><span class="en">Frequently asked questions</span><span class="ar">أسئلة شائعة</span></h2>
+    <p class="sub"><span class="en">Quick answers about Miqaty TV for Android TV and Google TV.</span><span class="ar">إجابات سريعة عن ميقاتي TV لأجهزة Android TV وGoogle TV.</span></p>
+    <div class="faq">
+      <details class="fq">
+        <summary><span class="en">What is Miqaty TV?</span><span class="ar">ما هو ميقاتي TV؟</span></summary>
+        <p><span class="en">Miqaty TV is a free prayer times and adhan app made for Android TV and Google TV. It calculates prayer times on the TV, plays a full-screen adhan, and adds iqama reminders, the Quran and adhkar, all controlled with the remote. No account, no ads.</span><span class="ar">ميقاتي TV تطبيق مجاني لأوقات الصلاة والأذان، مصمم لأجهزة Android TV وGoogle TV. يحسب أوقات الصلاة على التلفاز نفسه، ويشغّل الأذان بملء الشاشة، ويضيف تذكير الإقامة والقرآن والأذكار، وكل ذلك بجهاز التحكم. بلا حساب ولا إعلانات.</span></p>
+      </details>
+      <details class="fq">
+        <summary><span class="en">Does Miqaty play the adhan automatically, with iqama reminders?</span><span class="ar">هل يشغّل ميقاتي الأذان تلقائياً مع تذكير الإقامة؟</span></summary>
+        <p><span class="en">Yes. At each prayer time the adhan plays full screen, even over another app, and the app can wake the TV screen. You can choose the adhan for each prayer, including Fajr and Maghribi recitations, set the volume per prayer, get a reminder before the adhan, follow an iqama countdown with tones, and set quiet hours.</span><span class="ar">نعم. عند كل صلاة يعمل الأذان بملء الشاشة حتى فوق تطبيق آخر، ويستطيع التطبيق إيقاظ شاشة التلفاز. يمكنك اختيار الأذان لكل صلاة، ومنه أذان الفجر والأذان المغربي، وضبط مستوى الصوت لكل صلاة، وتلقي تذكير قبل الأذان، ومتابعة العدّ التنازلي للإقامة مع نغماتها، وتحديد ساعات الهدوء.</span></p>
+      </details>
+      <details class="fq">
+        <summary><span class="en">How do I find a nearby mosque and send it to my phone?</span><span class="ar">كيف أجد مسجداً قريباً وأرسله إلى هاتفي؟</span></summary>
+        <p><span class="en">Open the map of nearby mosques or halal restaurants and select a place. Press the Phone QR button above the map and a small window shows a QR code for its address. Scan it with your phone camera and the place opens in your phone's maps app, ready for navigation. The map needs an internet connection and uses OpenStreetMap.</span><span class="ar">افتح خريطة المساجد أو المطاعم الحلال القريبة، واختر المكان. اضغط على زر Phone QR فوق الخريطة، فتظهر نافذة صغيرة فيها رمز QR لعنوانه. امسحه بكاميرا هاتفك فيُفتح المكان في تطبيق الخرائط على هاتفك، جاهزاً للتوجيه. تحتاج الخريطة إلى اتصال بالإنترنت وتعتمد على OpenStreetMap.</span></p>
+      </details>
+      <details class="fq">
+        <summary><span class="en">Does Miqaty show the weather?</span><span class="ar">هل يعرض ميقاتي الطقس؟</span></summary>
+        <p><span class="en">Yes. The weather appears on the main screen, and a weather screen shows the forecast for your city with an animated scene and air quality. Weather data comes from Open-Meteo and needs an internet connection.</span><span class="ar">نعم. يظهر الطقس في الشاشة الرئيسية، وتعرض شاشة الطقس حالة مدينتك مع مشهد متحرك وجودة الهواء. تأتي البيانات من Open-Meteo وتحتاج إلى اتصال بالإنترنت.</span></p>
+      </details>
+      <details class="fq">
+        <summary><span class="en">Can I read and listen to the Quran in Miqaty?</span><span class="ar">هل أستطيع قراءة القرآن والاستماع إليه في ميقاتي؟</span></summary>
+        <p><span class="en">Yes. The full Uthmani Quran text is built in and can be read without internet. Recitations are streamed from more than 50 reciters, grouped by country, and need an internet connection. Eid takbirat are included too.</span><span class="ar">نعم. نص المصحف العثماني كاملاً مدمج في التطبيق ويمكن قراءته بلا إنترنت. أما التلاوات فتُبثّ لأكثر من 50 قارئاً مرتّبين حسب البلد وتحتاج إلى اتصال بالإنترنت. وتوجد أيضاً تكبيرات العيد.</span></p>
+      </details>
+      <details class="fq">
+        <summary><span class="en">Does Miqaty have adhkar and duas?</span><span class="ar">هل في ميقاتي أذكار وأدعية؟</span></summary>
+        <p><span class="en">Yes. Morning adhkar can play at sunrise, and the app includes adhkar and duas, with a dua shown word by word while it plays. A new verse, hadith or dua also appears on the main screen every 30 minutes. Some recordings are built in and others are streamed.</span><span class="ar">نعم. يمكن تشغيل أذكار الصباح عند الشروق، ويضم التطبيق أذكاراً وأدعية، مع عرض الدعاء كلمة بكلمة أثناء تشغيله. وتظهر آية أو حديث أو دعاء جديد في الشاشة الرئيسية كل 30 دقيقة. بعض التسجيلات مدمج وبعضها يُبثّ من الإنترنت.</span></p>
+      </details>
+      <details class="fq">
+        <summary><span class="en">How do I install Miqaty on Android TV?</span><span class="ar">كيف أثبّت ميقاتي على Android TV؟</span></summary>
+        <p><span class="en">Install the free Downloader app on your TV, open it, type the code <code>2676598</code> and press Install. You can also download the APK from <a href="https://github.com/ynselmahdi-cyber/Miqaty-TV-APK/releases/latest">GitHub Releases</a> or <a href="https://apkpure.com/p/com.ynselmahdi.miqaty.tv">APKPure</a> and move it to the TV by USB, Bluetooth or any app that sends files to a TV.</span><span class="ar">ثبّت تطبيق Downloader المجاني على التلفاز، وافتحه، واكتب الرمز <code>2676598</code> ثم اضغط Install. ويمكنك أيضاً تحميل ملف APK من <a href="https://github.com/ynselmahdi-cyber/Miqaty-TV-APK/releases/latest"><bdi dir="ltr">GitHub Releases</bdi></a> أو <a href="https://apkpure.com/p/com.ynselmahdi.miqaty.tv"><bdi dir="ltr">APKPure</bdi></a> ونقله إلى التلفاز عبر USB أو Bluetooth أو أي تطبيق يرسل الملفات إلى التلفاز.</span></p>
+      </details>
+      <details class="fq">
+        <summary><span class="en">Is Miqaty really free? Do I need an account?</span><span class="ar">هل ميقاتي مجاني فعلاً؟ وهل أحتاج إلى حساب؟</span></summary>
+        <p><span class="en">Miqaty is free, with no ads, no account, no analytics and no crash reports. Your location and settings stay on your TV. The internet is used only for weather, maps, Quran and adhkar audio, the verse of the day, and your approximate location when you ask for it.</span><span class="ar">ميقاتي مجاني، بلا إعلانات ولا حساب ولا تتبّع ولا تقارير أعطال. يبقى موقعك وإعداداتك على التلفاز. ويُستخدم الإنترنت فقط للطقس والخرائط وتلاوات القرآن وتسجيلات الأذكار وآية اليوم وتحديد موقعك التقريبي عندما تطلب ذلك.</span></p>
+      </details>
+      <details class="fq">
+        <summary><span class="en">Which languages does Miqaty support?</span><span class="ar">ما اللغات التي يدعمها ميقاتي؟</span></summary>
+        <p><span class="en">Miqaty is available in English and Arabic, with a full right-to-left layout for Arabic.</span><span class="ar">ميقاتي متوفر بالإنجليزية والعربية، مع تخطيط كامل من اليمين إلى اليسار للعربية.</span></p>
+      </details>
     </div>
   </div>
 </section>

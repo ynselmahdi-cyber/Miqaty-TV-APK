@@ -153,6 +153,13 @@ html[lang=ar] .fq summary{font-family:"arabswell","Noto Naskh Arabic",serif;font
 .fq p{margin:0 0 18px;padding:0 44px 0 2px;color:var(--soft);font-size:16px;line-height:1.7}
 html[lang=ar] .fq p{padding:0 2px 0 44px;font-size:17px}
 .fq code{background:var(--card);padding:2px 8px;border-radius:6px;color:var(--gold2)}
+.fq .shots{display:flex;gap:14px;flex-wrap:wrap;margin:0 0 20px;padding:0 44px 0 2px}
+html[lang=ar] .fq .shots{padding:0 2px 0 44px}
+.fq .shots figure{position:relative;flex:1 1 260px;max-width:520px;margin:0}
+.fq .shots img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line);cursor:zoom-in}
+.zb{position:absolute;inset-block-end:34px;inset-inline-end:8px;width:38px;height:38px;border-radius:50%;border:1px solid var(--gold);background:rgba(8,18,48,.78);color:var(--gold2);display:grid;place-items:center;cursor:pointer;padding:0}
+.zb:hover{background:rgba(8,18,48,.95)}.zb:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+.fq .shots figcaption{margin-top:6px;color:var(--soft);font-size:14px;line-height:1.5}
 @media(prefers-reduced-motion:reduce){.fq summary::after{transition:none}}
 </style>
 <meta property="og:title" content="Miqaty TV - Prayer Times &amp; Adhan App for Android TV">
@@ -225,6 +232,14 @@ html[lang=ar] .fq p{padding:0 2px 0 44px;font-size:17px}
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Yes. Morning adhkar can play at sunrise, and the app includes adhkar and duas, with a dua shown word by word while it plays. A new verse, hadith or dua also appears on the main screen every 30 minutes. Some recordings are built in and others are streamed."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I move, hide or resize the floating prayer-times window?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You can move it and turn it on or off, but its size is fixed. The floating window is a small card with the countdown to the next prayer, the five prayer times and the date. In Settings, choose Adjust floating window position and move it with the arrows of your remote (OK to confirm, Back to cancel), or switch Floating window off. To show it only on the home screen and hide it inside other apps, open Troubleshooting and allow Usage access. Without that permission it stays visible over all apps."
       }
     },
     {
@@ -385,26 +400,56 @@ html[lang=ar] .fq p{padding:0 2px 0 44px;font-size:17px}
       <details class="fq">
         <summary><span class="en">What is Miqaty TV?</span><span class="ar">ما هو ميقاتي TV؟</span></summary>
         <p><span class="en">Miqaty TV is a free prayer times and adhan app made for Android TV and Google TV. It calculates prayer times on the TV, plays a full-screen adhan, and adds iqama reminders, the Quran and adhkar, all controlled with the remote. No account, no ads.</span><span class="ar">ميقاتي TV تطبيق مجاني لأوقات الصلاة والأذان، مصمم لأجهزة Android TV وGoogle TV. يحسب أوقات الصلاة على التلفاز نفسه، ويشغّل الأذان بملء الشاشة، ويضيف تذكير الإقامة والقرآن والأذكار، وكل ذلك بجهاز التحكم. بلا حساب ولا إعلانات.</span></p>
+        <div class="shots">
+          <figure><img loading="lazy" src="img/home_eng.jpg" alt="Miqaty TV main screen with prayer times, countdown and weather" width="1280" height="720"><figcaption><span class="en">The main screen: prayer times, countdown and weather</span><span class="ar">الشاشة الرئيسية: أوقات الصلاة والعدّ التنازلي والطقس</span></figcaption></figure>
+        </div>
       </details>
       <details class="fq">
         <summary><span class="en">Does Miqaty play the adhan automatically, with iqama reminders?</span><span class="ar">هل يشغّل ميقاتي الأذان تلقائياً مع تذكير الإقامة؟</span></summary>
         <p><span class="en">Yes. At each prayer time the adhan plays full screen, even over another app, and the app can wake the TV screen. You can choose the adhan for each prayer, including Fajr and Maghribi recitations, set the volume per prayer, get a reminder before the adhan, follow an iqama countdown with tones, and set quiet hours.</span><span class="ar">نعم. عند كل صلاة يعمل الأذان بملء الشاشة حتى فوق تطبيق آخر، ويستطيع التطبيق إيقاظ شاشة التلفاز. يمكنك اختيار الأذان لكل صلاة، ومنه أذان الفجر والأذان المغربي، وضبط مستوى الصوت لكل صلاة، وتلقي تذكير قبل الأذان، ومتابعة العدّ التنازلي للإقامة مع نغماتها، وتحديد ساعات الهدوء.</span></p>
+        <div class="shots">
+          <figure><img loading="lazy" src="img/adhan_screen.jpg" alt="Full-screen adhan on a TV with the Quran verse about prayer" width="1280" height="720"><figcaption><span class="en">The adhan plays full screen at prayer time</span><span class="ar">الأذان بملء الشاشة عند وقت الصلاة</span></figcaption></figure>
+        </div>
       </details>
       <details class="fq">
         <summary><span class="en">How do I find a nearby mosque and send it to my phone?</span><span class="ar">كيف أجد مسجداً قريباً وأرسله إلى هاتفي؟</span></summary>
         <p><span class="en">Open the map of nearby mosques or halal restaurants and select a place. Press the Phone QR button above the map and a small window shows a QR code for its address. Scan it with your phone camera and the place opens in your phone's maps app, ready for navigation. The map needs an internet connection and uses OpenStreetMap.</span><span class="ar">افتح خريطة المساجد أو المطاعم الحلال القريبة، واختر المكان. اضغط على زر Phone QR فوق الخريطة، فتظهر نافذة صغيرة فيها رمز QR لعنوانه. امسحه بكاميرا هاتفك فيُفتح المكان في تطبيق الخرائط على هاتفك، جاهزاً للتوجيه. تحتاج الخريطة إلى اتصال بالإنترنت وتعتمد على OpenStreetMap.</span></p>
+        <div class="shots">
+          <figure><img loading="lazy" src="img/mosques_screen.jpg" alt="Nearby mosques shown on a map in Miqaty TV" width="1280" height="720"><figcaption><span class="en">Nearby mosques on the map</span><span class="ar">المساجد القريبة على الخريطة</span></figcaption></figure>
+          <figure><img loading="lazy" src="img/qr_mosque_screen.jpg" alt="Phone QR window showing a QR code for the selected mosque" width="1280" height="720"><figcaption><span class="en">Phone QR: scan to open the mosque on your phone</span><span class="ar">Phone QR: امسح الرمز لفتح المسجد على هاتفك</span></figcaption></figure>
+          <figure><img loading="lazy" src="img/halal_rest_screen.jpg" alt="Nearby halal restaurants shown on a map in Miqaty TV" width="1280" height="720"><figcaption><span class="en">Nearby halal restaurants on the map</span><span class="ar">المطاعم الحلال القريبة على الخريطة</span></figcaption></figure>
+          <figure><img loading="lazy" src="img/qr_halal_rest_screen.jpg" alt="Phone QR window showing a QR code for the selected restaurant" width="1280" height="720"><figcaption><span class="en">The same Phone QR works for restaurants</span><span class="ar">نفس Phone QR يعمل مع المطاعم</span></figcaption></figure>
+        </div>
       </details>
       <details class="fq">
         <summary><span class="en">Does Miqaty show the weather?</span><span class="ar">هل يعرض ميقاتي الطقس؟</span></summary>
         <p><span class="en">Yes. The weather appears on the main screen, and a weather screen shows the forecast for your city with an animated scene and air quality. Weather data comes from Open-Meteo and needs an internet connection.</span><span class="ar">نعم. يظهر الطقس في الشاشة الرئيسية، وتعرض شاشة الطقس حالة مدينتك مع مشهد متحرك وجودة الهواء. تأتي البيانات من Open-Meteo وتحتاج إلى اتصال بالإنترنت.</span></p>
+        <div class="shots">
+          <figure><img loading="lazy" src="img/weather_screen.jpg" alt="Miqaty weather screen with forecast and air quality" width="1280" height="720"><figcaption><span class="en">The weather screen: forecast and air quality</span><span class="ar">شاشة الطقس: التوقعات وجودة الهواء</span></figcaption></figure>
+        </div>
       </details>
       <details class="fq">
         <summary><span class="en">Can I read and listen to the Quran in Miqaty?</span><span class="ar">هل أستطيع قراءة القرآن والاستماع إليه في ميقاتي؟</span></summary>
         <p><span class="en">Yes. The full Uthmani Quran text is built in and can be read without internet. Recitations are streamed from more than 50 reciters, grouped by country, and need an internet connection. Eid takbirat are included too.</span><span class="ar">نعم. نص المصحف العثماني كاملاً مدمج في التطبيق ويمكن قراءته بلا إنترنت. أما التلاوات فتُبثّ لأكثر من 50 قارئاً مرتّبين حسب البلد وتحتاج إلى اتصال بالإنترنت. وتوجد أيضاً تكبيرات العيد.</span></p>
+        <div class="shots">
+          <figure><img loading="lazy" src="img/quran_screen.jpg" alt="Miqaty Quran screen with the list of surahs, a reciter and the Uthmani text" width="1280" height="720"><figcaption><span class="en">Surahs, reciter and the Quran text</span><span class="ar">السور والقارئ ونص القرآن</span></figcaption></figure>
+        </div>
       </details>
       <details class="fq">
         <summary><span class="en">Does Miqaty have adhkar and duas?</span><span class="ar">هل في ميقاتي أذكار وأدعية؟</span></summary>
         <p><span class="en">Yes. Morning adhkar can play at sunrise, and the app includes adhkar and duas, with a dua shown word by word while it plays. A new verse, hadith or dua also appears on the main screen every 30 minutes. Some recordings are built in and others are streamed.</span><span class="ar">نعم. يمكن تشغيل أذكار الصباح عند الشروق، ويضم التطبيق أذكاراً وأدعية، مع عرض الدعاء كلمة بكلمة أثناء تشغيله. وتظهر آية أو حديث أو دعاء جديد في الشاشة الرئيسية كل 30 دقيقة. بعض التسجيلات مدمج وبعضها يُبثّ من الإنترنت.</span></p>
+        <div class="shots">
+          <figure><img loading="lazy" src="img/adhkar_screen.jpg" alt="Miqaty Adhkar and Duas screen with categories and a dua" width="1280" height="720"><figcaption><span class="en">Adhkar &amp; Duas by category</span><span class="ar">الأذكار والأدعية حسب الفئة</span></figcaption></figure>
+          <figure><img loading="lazy" src="img/sunrise_dua.jpg" alt="Morning adhkar shown at sunrise" width="1280" height="720"><figcaption><span class="en">Morning adhkar at sunrise</span><span class="ar">أذكار الصباح عند الشروق</span></figcaption></figure>
+        </div>
+      </details>
+      <details class="fq">
+        <summary><span class="en">Can I move, hide or resize the floating prayer-times window?</span><span class="ar">هل يمكنني نقل النافذة العائمة لأوقات الصلاة أو إخفاؤها أو تغيير حجمها؟</span></summary>
+        <p><span class="en">You can move it and turn it on or off, but its size is fixed. The floating window is a small card with the countdown to the next prayer, the five prayer times and the date. In Settings, choose <b>Adjust floating window position</b> and move it with the arrows of your remote (OK to confirm, Back to cancel), or switch <b>Floating window</b> off. To show it only on the home screen and hide it inside other apps, open Troubleshooting and allow <b>Usage access</b>. Without that permission it stays visible over all apps.</span><span class="ar">يمكنك نقلها وتشغيلها أو إيقافها، لكن حجمها ثابت ولا يمكن تغييره. النافذة العائمة بطاقة صغيرة تعرض العدّ التنازلي للصلاة القادمة وأوقات الصلوات الخمس والتاريخ. من الإعدادات اختر <b><bdi dir="ltr">Adjust floating window position</bdi></b> وحرّكها بأسهم جهاز التحكم (OK للتأكيد وBack للإلغاء)، أو أوقف خيار <b><bdi dir="ltr">Floating window</bdi></b>. ولإظهارها في الشاشة الرئيسية فقط وإخفائها داخل التطبيقات الأخرى، افتح شاشة Troubleshooting وفعّل <b><bdi dir="ltr">Usage access</bdi></b>. بدون هذا الإذن تبقى ظاهرة فوق كل التطبيقات.</span></p>
+        <div class="shots">
+          <figure><img loading="lazy" src="img/floating_window_move.jpg" alt="Miqaty floating prayer-times window being moved with the remote arrows on a TV home screen" width="1280" height="720"><figcaption><span class="en">Move the window with the remote arrows</span><span class="ar">تحريك النافذة بأسهم جهاز التحكم</span></figcaption></figure>
+          <figure><img loading="lazy" src="img/floating_window_permissions.jpg" alt="Miqaty Troubleshooting screen with Display over other apps and Usage access allowed" width="1280" height="720"><figcaption><span class="en">Troubleshooting: everything allowed (6/6)</span><span class="ar">شاشة Troubleshooting: كل الأذونات مفعّلة (6/6)</span></figcaption></figure>
+        </div>
       </details>
       <details class="fq">
         <summary><span class="en">How do I install Miqaty on Android TV?</span><span class="ar">كيف أثبّت ميقاتي على Android TV؟</span></summary>
@@ -413,6 +458,9 @@ html[lang=ar] .fq p{padding:0 2px 0 44px;font-size:17px}
       <details class="fq">
         <summary><span class="en">Is Miqaty really free? Do I need an account?</span><span class="ar">هل ميقاتي مجاني فعلاً؟ وهل أحتاج إلى حساب؟</span></summary>
         <p><span class="en">Miqaty is free, with no ads, no account, no analytics and no crash reports. Your location and settings stay on your TV. The internet is used only for weather, maps, Quran and adhkar audio, the verse of the day, and your approximate location when you ask for it.</span><span class="ar">ميقاتي مجاني، بلا إعلانات ولا حساب ولا تتبّع ولا تقارير أعطال. يبقى موقعك وإعداداتك على التلفاز. ويُستخدم الإنترنت فقط للطقس والخرائط وتلاوات القرآن وتسجيلات الأذكار وآية اليوم وتحديد موقعك التقريبي عندما تطلب ذلك.</span></p>
+        <div class="shots">
+          <figure><img loading="lazy" src="img/en_privacy.jpg" alt="Miqaty Privacy screen listing what is stored and what is not" width="1280" height="720"><figcaption><span class="en">The Privacy screen: no account, no ads, no analytics</span><span class="ar">شاشة الخصوصية: بلا حساب ولا إعلانات ولا تتبّع</span></figcaption></figure>
+        </div>
       </details>
       <details class="fq">
         <summary><span class="en">Which languages does Miqaty support?</span><span class="ar">ما اللغات التي يدعمها ميقاتي؟</span></summary>
@@ -482,12 +530,13 @@ html[lang=ar] .fq p{padding:0 2px 0 44px;font-size:17px}
   strip.tabIndex = 0;
   strip.addEventListener('keydown', e => { if (e.key === 'ArrowRight') move(root.dir === 'rtl' ? -1 : 1); if (e.key === 'ArrowLeft') move(root.dir === 'rtl' ? 1 : -1); });
   const lb = document.getElementById('lb'), lbimg = document.getElementById('lbimg'), lbcap = document.getElementById('lbcap'), lbz = document.getElementById('lbzoom');
-  const figs = [...document.querySelectorAll('#strip figure')]; let cur = 0, lastFocus = null;
+  const stripFigs = [...document.querySelectorAll('#strip figure')]; let figs = stripFigs, cur = 0, lastFocus = null;
   const showLb = i => { cur = (i + figs.length) % figs.length; const im = figs[cur].querySelector('img'); lbimg.src = im.src; lbimg.alt = im.alt; lbcap.textContent = (root.lang === 'ar' ? figs[cur].querySelector('figcaption .ar') : figs[cur].querySelector('figcaption .en')).textContent; lb.classList.remove('z'); lbz.textContent = '+'; };
   const openLb = i => { lastFocus = document.activeElement; showLb(i); lb.hidden = false; document.body.style.overflow = 'hidden'; document.getElementById('lbclose').focus(); };
   const closeLb = () => { lb.hidden = true; document.body.style.overflow = ''; if (lastFocus) lastFocus.focus(); };
   const zoom = () => { lb.classList.toggle('z'); lbz.textContent = lb.classList.contains('z') ? '−' : '+'; };
-  figs.forEach((f, i) => { const im = f.querySelector('img'); im.tabIndex = 0; im.addEventListener('click', () => openLb(i)); im.addEventListener('keydown', e => { if (e.key === 'Enter') openLb(i); }); });
+  const bindLb = list => list.forEach((f, i) => { const im = f.querySelector('img'); const go = () => { figs = list; openLb(i); }; im.tabIndex = 0; im.addEventListener('click', go); im.addEventListener('keydown', e => { if (e.key === 'Enter') go(); }); if (f.closest('.shots')) { const zb = document.createElement('button'); zb.type = 'button'; zb.className = 'zb'; zb.setAttribute('aria-label', 'Enlarge image'); zb.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M10.5 8v5M8 10.5h5"/></svg>'; zb.addEventListener('click', go); f.appendChild(zb); } });
+  bindLb(stripFigs); document.querySelectorAll('.fq .shots').forEach(g => bindLb([...g.querySelectorAll('figure')]));
   document.getElementById('lbprev').addEventListener('click', () => showLb(cur + (root.dir === 'rtl' ? 1 : -1)));
   document.getElementById('lbnext').addEventListener('click', () => showLb(cur + (root.dir === 'rtl' ? -1 : 1)));
   document.getElementById('lbclose').addEventListener('click', closeLb);
